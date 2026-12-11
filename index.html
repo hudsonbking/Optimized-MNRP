@@ -24,24 +24,15 @@
     --mono: 'Space Mono', monospace;
 }
 
-* {
-    box-sizing: border-box;
-}
-
-[hidden] {
-    display: none !important;
-}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
     margin: 0;
-    background: radial-gradient(
-        ellipse at top,
-        #29475a,
-        var(--bg) 55%
-    );
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #29475a, var(--bg) 55%);
     color: var(--cream);
     font: 13px/1.7 var(--mono);
-    min-height: 100vh;
 }
 
 body::after {
@@ -64,9 +55,7 @@ main {
     padding: 18px 18px 40px;
 }
 
-main.dashboard {
-    max-width: 1120px;
-}
+main.dashboard { max-width: 1120px; }
 
 nav {
     display: flex;
@@ -77,9 +66,7 @@ nav {
     border-bottom: 3px solid var(--line);
 }
 
-a {
-    color: var(--mint);
-}
+a { color: var(--mint); }
 
 .brand {
     font-family: var(--pixel);
@@ -112,9 +99,7 @@ a {
     color: var(--muted);
 }
 
-#connection {
-    color: var(--mint);
-}
+#connection { color: var(--mint); }
 
 h1, h2, h3 {
     font-family: var(--pixel);
@@ -128,17 +113,10 @@ h1 {
     line-height: 1.3;
 }
 
-h2 {
-    font-size: clamp(16px, 4.5vw, 26px);
-}
+h2 { font-size: clamp(16px, 4.5vw, 26px); }
+h3 { font-size: 12px; }
 
-h3 {
-    font-size: 12px;
-}
-
-h1 span, h2 span {
-    color: var(--orange);
-}
+h1 span, h2 span { color: var(--orange); }
 
 p {
     color: var(--muted);
@@ -157,17 +135,9 @@ p {
     color: var(--muted);
 }
 
-.center {
-    text-align: center;
-}
-
-.orange {
-    color: var(--orange) !important;
-}
-
-.mint {
-    color: var(--mint) !important;
-}
+.center { text-align: center; }
+.orange { color: var(--orange) !important; }
+.mint { color: var(--mint) !important; }
 
 .hero {
     position: relative;
@@ -298,9 +268,7 @@ button:disabled {
     padding: 9px;
 }
 
-.mode canvas {
-    width: 80px;
-}
+.mode canvas { width: 80px; }
 
 .mode b {
     font-family: var(--pixel);
@@ -320,13 +288,8 @@ button:disabled {
     background: #293a49;
 }
 
-.mode .check {
-    color: var(--line);
-}
-
-.mode.selected .check {
-    color: var(--orange);
-}
+.mode .check { color: var(--line); }
+.mode.selected .check { color: var(--orange); }
 
 .panel {
     background: var(--panel);
@@ -362,6 +325,7 @@ button:disabled {
     font-size: clamp(22px, 6vw, 36px);
     line-height: 1.8;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
 }
 
 .huge {
@@ -369,9 +333,7 @@ button:disabled {
     color: var(--orange);
 }
 
-.accent strong {
-    color: var(--orange);
-}
+.accent strong { color: var(--orange); }
 
 .roundhead {
     display: flex;
@@ -430,13 +392,8 @@ button:disabled {
     margin: 9px 0;
 }
 
-.station.ready {
-    border-color: var(--mint);
-}
-
-.station .label {
-    font-weight: bold;
-}
+.station.ready { border-color: var(--mint); }
+.station .label { font-weight: bold; }
 
 .station .detail {
     color: var(--muted);
@@ -448,9 +405,7 @@ button:disabled {
     height: 9px;
 }
 
-.station .meter i {
-    background: var(--mint);
-}
+.station .meter i { background: var(--mint); }
 
 .station button {
     min-width: 92px;
@@ -469,9 +424,7 @@ button:disabled {
     border-color: #bcebd9;
 }
 
-.barrow {
-    margin: 15px 0;
-}
+.barrow { margin: 15px 0; }
 
 .barlabel {
     display: flex;
@@ -492,9 +445,7 @@ button:disabled {
     background: #879cae;
 }
 
-.bartrack i.new {
-    background: var(--orange);
-}
+.bartrack i.new { background: var(--orange); }
 
 .dashmetrics {
     grid-template-columns: repeat(4, 1fr);
@@ -516,18 +467,14 @@ button:disabled {
     margin: 15px 0;
 }
 
-.tabs button {
-    flex: 1;
-}
+.tabs button { flex: 1; }
 
 .tabs button.active {
     color: var(--orange);
     border-color: var(--orange);
 }
 
-.tablewrap {
-    overflow-x: auto;
-}
+.tablewrap { overflow-x: auto; }
 
 table {
     width: 100%;
@@ -548,13 +495,9 @@ th {
 }
 
 th:nth-child(2),
-td:nth-child(2) {
-    text-align: left;
-}
+td:nth-child(2) { text-align: left; }
 
-td:nth-child(4) {
-    color: var(--orange);
-}
+td:nth-child(4) { color: var(--orange); }
 
 details {
     border-top: 2px solid var(--line);
@@ -591,9 +534,7 @@ footer {
         gap: 8px;
     }
 
-    .mode canvas {
-        width: 65px;
-    }
+    .mode canvas { width: 65px; }
 
     .heroTitle {
         left: 10px;
@@ -604,7 +545,6 @@ footer {
 </head>
 
 <body>
-
 <main id="app">
 
 <nav>
@@ -623,9 +563,7 @@ footer {
     <span>MR-MAP / 2026</span>
 </div>
 
-<!-- ======================================
-     HOME SCREEN
-======================================= -->
+<!-- HOME SCREEN -->
 
 <section id="home">
 
@@ -634,9 +572,7 @@ footer {
 
         <div class="heroTitle">
             <div class="kicker">THE VACCINATION CHALLENGE</div>
-
             <h1>PATCH<br>QUEST<span>.</span></h1>
-
             <p>EVERY MINUTE COUNTS.</p>
         </div>
     </div>
@@ -658,7 +594,8 @@ footer {
 
     <p class="micro">
         Optional. Use an alias, not personal information.
-        Completed paired runs are shared publicly when live mode is connected.
+        Completed paired runs are shared publicly when
+        live mode is connected.
     </p>
 
     <div class="kicker">SELECT YOUR CAMPAIGN</div>
@@ -741,9 +678,7 @@ footer {
 
 </section>
 
-<!-- ======================================
-     GAME SCREEN
-======================================= -->
+<!-- GAME SCREEN -->
 
 <section id="game" hidden>
 
@@ -757,7 +692,6 @@ footer {
     <canvas id="world" width="320" height="120"></canvas>
 
     <div class="metrics">
-
         <div>
             <small>SHIFT LEFT / MIN</small>
             <strong id="time">30</strong>
@@ -767,7 +701,6 @@ footer {
             <small>COMPLETED</small>
             <strong id="score">0</strong>
         </div>
-
     </div>
 
     <div class="meter">
@@ -786,20 +719,14 @@ footer {
 
 </section>
 
-<!-- ======================================
-     BETWEEN ROUNDS
-======================================= -->
+<!-- BETWEEN ROUNDS -->
 
 <section id="between" hidden>
 
     <div class="panel center">
-
         <div class="kicker">SHIFT COMPLETE</div>
-
         <h2 id="nextTitle"></h2>
-
         <div class="huge" id="firstScore">0</div>
-
         <p id="firstDescription"></p>
 
         <p>
@@ -811,14 +738,11 @@ footer {
         <button class="primary" id="second">
             NEXT SHIFT ▶
         </button>
-
     </div>
 
 </section>
 
-<!-- ======================================
-     RESULTS SCREEN
-======================================= -->
+<!-- RESULTS SCREEN -->
 
 <section id="results" hidden>
 
@@ -841,33 +765,24 @@ footer {
     </div>
 
     <div class="panel">
-
         <h3 id="personal"></h3>
-
         <div id="personalBars"></div>
-
         <p id="saveStatus" class="micro" role="status"></p>
 
         <button id="retry" class="secondary" hidden>
             RETRY SHARING RESULTS
         </button>
-
     </div>
 
     <div class="panel">
-
         <div class="kicker">
             FIXED MODEL / NO REACTION DELAY
         </div>
 
         <div id="modelBars"></div>
-
         <h3 id="insight" class="orange"></h3>
-
         <p id="why"></p>
-
         <p id="otherComparison" class="micro"></p>
-
     </div>
 
     <button class="primary" id="viewStats">
@@ -888,9 +803,7 @@ footer {
 
 </section>
 
-<!-- ======================================
-     LIVE LEADERBOARD
-======================================= -->
+<!-- LIVE LEADERBOARD -->
 
 <section id="leaderboard" hidden>
 
@@ -954,23 +867,15 @@ footer {
     </div>
 
     <div class="dashgrid">
-
         <section class="panel">
-
             <h3>DOOR TO DOOR</h3>
-
             <div id="doorStats"></div>
-
         </section>
 
         <section class="panel">
-
             <h3>WALK-UP CLINIC</h3>
-
             <div id="clinicStats"></div>
-
         </section>
-
     </div>
 
     <div class="panel">
@@ -982,7 +887,6 @@ footer {
         <h2>LEADERBOARD<span>.</span></h2>
 
         <div class="tabs">
-
             <button id="rankDoor" class="active">
                 DOOR TO DOOR
             </button>
@@ -990,11 +894,9 @@ footer {
             <button id="rankClinic">
                 WALK-UP CLINIC
             </button>
-
         </div>
 
         <div class="tablewrap">
-
             <table>
                 <thead>
                     <tr>
@@ -1013,14 +915,12 @@ footer {
                         </td>
                     </tr>
                 </tbody>
-
             </table>
-
         </div>
 
         <p class="micro">
             Ranked by one-minute completions, then improvement.
-            All completed paired runs contribute to the pooled
+            All completed paired runs contribute to pooled
             statistics, but only each player's best run in each
             setting appears in the rankings.
         </p>
@@ -1044,9 +944,9 @@ footer {
         </p>
 
         <p>
-            Scores are client-submitted. This leaderboard is
-            intended for a classroom demonstration, not a
-            tamper-proof competition.
+            Scores are client-submitted. This leaderboard
+            is intended for a classroom demonstration,
+            not a tamper-proof competition.
         </p>
     </details>
 
@@ -1088,21 +988,18 @@ footer {
 
 // =======================================================
 // FIREBASE CONFIGURATION
-// REPLACE THIS OBJECT WITH YOUR FIREBASE WEB APP CONFIG
+// FULLY CONFIGURED FOR OPTIMIZED-MNRP
 // =======================================================
 
 const firebaseConfig = {
-    apiKey: "",
-    authDomain: "",
-    databaseURL: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyCJUNjV7VYHWe3UflfWga8QcWoxi2dcYQA",
+    authDomain: "optimized-mnrp.firebaseapp.com",
+    databaseURL: "https://optimized-mnrp-default-rtdb.firebaseio.com/",
+    projectId: "optimized-mnrp",
+    storageBucket: "optimized-mnrp.firebasestorage.app",
+    messagingSenderId: "838875076442",
+    appId: "1:838875076442:web:9615aef45c2831d5f0c563"
 };
-
-// Change this to start a separate event.
-// The Firebase rules must use the same campaign ID.
 
 const campaignId = "vc-pitch-2026";
 
@@ -1117,7 +1014,6 @@ const MILLISECONDS_PER_MINUTE = 1000;
 const TRAVEL_TIME = 2;
 const APPLY_TIME = 1;
 const REMOVE_TIME = 1;
-
 const CLINIC_CHAIRS = 3;
 
 const $ = id => document.getElementById(id);
@@ -1221,7 +1117,9 @@ async function backend() {
                     import(base + "firebase-auth.js")
                 ]);
 
-            const app = appSDK.initializeApp(firebaseConfig);
+            const app = appSDK.getApps().length
+                ? appSDK.getApp()
+                : appSDK.initializeApp(firebaseConfig);
 
             return {
                 databaseSDK,
@@ -1330,10 +1228,11 @@ async function saveRun(run) {
 
         } catch (error) {
 
-            // A previously successful upload may have been
-            // acknowledged late. Avoid duplicate submissions.
+            // Avoid duplicate submissions if a previous
+            // upload succeeded but was acknowledged late.
 
-            const existing = await b.databaseSDK.get(destination);
+            const existing =
+                await b.databaseSDK.get(destination);
 
             if (!existing.exists()) throw error;
         }
@@ -1367,12 +1266,6 @@ async function connectDatabase() {
 
         renderLeaderboard(readLocal(), "local");
 
-        window.addEventListener("storage", event => {
-            if (event.key === STORAGE_KEY) {
-                renderLeaderboard(readLocal(), "local");
-            }
-        });
-
         return;
     }
 
@@ -1387,7 +1280,7 @@ async function connectDatabase() {
 
                 $("connection").textContent =
                     snapshot.val()
-                        ? "● LIVE CONNECTED"
+                        ? "● DATABASE CONNECTED"
                         : "○ LIVE OFFLINE";
             },
 
@@ -1436,18 +1329,31 @@ async function connectDatabase() {
 
                 console.warn(error);
 
+                $("connection").textContent =
+                    "○ DATABASE READ ERROR";
+
                 renderLeaderboard(readLocal(), "error");
             }
         );
 
-        // Authenticate ahead of the first completed game.
-        getAnonymousUser(b).catch(console.warn);
+        try {
+
+            await getAnonymousUser(b);
+
+        } catch (error) {
+
+            console.warn("Anonymous authentication:", error);
+
+            $("connection").textContent =
+                "○ AUTHENTICATION ERROR";
+        }
 
     } catch (error) {
 
         console.warn(error);
 
-        $("connection").textContent = "○ LIVE UNAVAILABLE";
+        $("connection").textContent =
+            "○ LIVE UNAVAILABLE";
 
         renderLeaderboard(readLocal(), "error");
     }
@@ -1471,10 +1377,13 @@ function createGame(setting, wear) {
 
         stations: Array.from(
             {
-                length: setting === "door" ? 1 : CLINIC_CHAIRS
+                length:
+                    setting === "door" ? 1 : CLINIC_CHAIRS
             },
+
             () => ({
-                state: setting === "door" ? "travel" : "empty",
+                state:
+                    setting === "door" ? "travel" : "empty",
                 due: 0
             })
         )
@@ -1491,9 +1400,7 @@ function advance(g, time) {
     if (g.action && g.t >= g.busyUntil) {
 
         const action = g.action;
-
         const station = g.stations[action.index];
-
         const finishedAt = g.busyUntil;
 
         g.action = null;
@@ -1505,7 +1412,6 @@ function advance(g, time) {
         } else if (action.type === "apply") {
 
             station.state = "wear";
-
             station.due = finishedAt + g.wear;
 
         } else if (action.type === "remove") {
@@ -1571,7 +1477,6 @@ function performAction(g, action) {
     };
 
     g.action = action;
-
     g.busyUntil = g.t + durations[action.type];
 
     g.stations[action.index].state = {
@@ -1616,7 +1521,7 @@ function modeLabel(setting) {
 
 
 // =======================================================
-// ORIGINAL PIXEL ART
+// PIXEL ART
 // =======================================================
 
 function drawScene(canvas, setting = "door", g = null) {
@@ -1635,30 +1540,33 @@ function drawScene(canvas, setting = "door", g = null) {
     );
 
     function rect(x, y, w, h, color) {
+
         ctx.fillStyle = color;
-        ctx.fillRect(Math.round(x), Math.round(y), w, h);
+
+        ctx.fillRect(
+            Math.round(x),
+            Math.round(y),
+            w,
+            h
+        );
     }
 
     function tree(x, y) {
 
         rect(x + 9, y + 19, 5, 25, "#514e4c");
-
         rect(x + 5, y, 13, 7, "#557e70");
-
         rect(x, y + 7, 23, 16, "#557e70");
-
         rect(x + 4, y + 23, 16, 4, "#3d655e");
-
         rect(x + 4, y + 8, 5, 9, "#71998b");
     }
 
     function house(x, y) {
 
         rect(x + 4, y + 18, 43, 39, "#a58d79");
-
         rect(x + 4, y + 51, 43, 6, "#7d756c");
 
         for (let i = 0; i < 12; i++) {
+
             rect(
                 x + 22 - i * 2,
                 y + i * 2,
@@ -1669,19 +1577,13 @@ function drawScene(canvas, setting = "door", g = null) {
         }
 
         rect(x + 9, y + 29, 13, 13, "#14283b");
-
         rect(x + 11, y + 31, 9, 9, "#f2d2a5");
-
         rect(x + 15, y + 31, 1, 9, "#a58d79");
-
         rect(x + 11, y + 35, 9, 1, "#a58d79");
 
         rect(x + 30, y + 34, 11, 23, "#14283b");
-
         rect(x + 32, y + 36, 7, 21, "#665963");
-
         rect(x + 37, y + 46, 1, 2, "#f2d2a5");
-
         rect(x + 10, y + 55, 10, 2, "#ddd0aa");
     }
 
@@ -1699,23 +1601,18 @@ function drawScene(canvas, setting = "door", g = null) {
         rect(x + 1, y + 3, 14, 10, skin);
 
         rect(x + 3, y + 5, 2, 2, "#14283b");
-
         rect(x + 11, y + 5, 2, 2, "#14283b");
-
         rect(x + 6, y + 10, 4, 1, "#98664f");
 
         rect(x + 2, y + 13, 12, 14, shirt);
 
         rect(x - 1, y + 15, 3, 8, skin);
-
         rect(x + 14, y + 15, 3, 8, skin);
 
         rect(x + 3, y + 27, 4, 8, "#14283b");
-
         rect(x + 10, y + 27, 4, 8, "#14283b");
 
         rect(x + 2, y + 34, 6, 2, "#101e32");
-
         rect(x + 10, y + 34, 6, 2, "#101e32");
 
         if (patch) {
@@ -1725,16 +1622,13 @@ function drawScene(canvas, setting = "door", g = null) {
         if (medic) {
 
             rect(x + 2, y - 3, 12, 5, "#f8efd9");
-
             rect(x + 7, y - 2, 2, 3, "#b56363");
-
             rect(x + 6, y - 1, 4, 1, "#b56363");
-
             rect(x + 5, y + 16, 5, 5, "#f8efd9");
         }
     }
 
-    // SKY
+    // Sky.
 
     rect(0, 0, 320, 120, "#29475a");
 
@@ -1749,18 +1643,15 @@ function drawScene(canvas, setting = "door", g = null) {
         );
     }
 
-    // PIXEL SUN
+    // Pixel sun.
 
     rect(266, 8, 20, 20, "#e6bd86");
-
     rect(262, 13, 28, 10, "#e6bd86");
-
     rect(271, 4, 10, 28, "#e6bd86");
 
-    // TERRAIN
+    // Terrain.
 
     rect(0, 68, 320, 52, "#46666a");
-
     rect(0, 95, 320, 25, "#394d59");
 
     for (let x = 0; x < 320; x += 32) {
@@ -1770,19 +1661,14 @@ function drawScene(canvas, setting = "door", g = null) {
     if (setting === "clinic") {
 
         rect(12, 19, 296, 76, "#6a8790");
-
         rect(10, 17, 300, 5, "#b1c3b7");
-
         rect(18, 27, 284, 63, "#42616e");
-
         rect(18, 84, 284, 6, "#29475a");
 
         // Clinic sign.
 
         rect(138, 7, 44, 16, "#e6e6d6");
-
         rect(157, 10, 6, 10, "#b56363");
-
         rect(155, 12, 10, 6, "#b56363");
 
         for (let i = 0; i < 3; i++) {
@@ -1790,13 +1676,10 @@ function drawScene(canvas, setting = "door", g = null) {
             const x = 43 + i * 94;
 
             const station = g?.stations[i];
-
             const state = station?.state || "wear";
 
             rect(x - 10, 69, 43, 5, "#b7c9c1");
-
             rect(x - 8, 74, 4, 13, "#14283b");
-
             rect(x + 27, 74, 4, 13, "#14283b");
 
             person(
@@ -1812,9 +1695,13 @@ function drawScene(canvas, setting = "door", g = null) {
             let progress = 0;
 
             if (state === "wear" && g) {
+
                 progress = Math.max(
                     0,
-                    Math.min(1, 1 - (station.due - g.t) / g.wear)
+                    Math.min(
+                        1,
+                        1 - (station.due - g.t) / g.wear
+                    )
                 );
             }
 
@@ -1837,12 +1724,18 @@ function drawScene(canvas, setting = "door", g = null) {
             workerX = 43 + g.action.index * 94;
         }
 
-        person(workerX, 81, "#88d8bb", false, "#d4a47b", true);
+        person(
+            workerX,
+            81,
+            "#88d8bb",
+            false,
+            "#d4a47b",
+            true
+        );
 
     } else {
 
         for (let i = 0; i < 5; i++) {
-
             house(
                 22 + i * 65,
                 16 + (i % 2) * 7
@@ -1850,7 +1743,6 @@ function drawScene(canvas, setting = "door", g = null) {
         }
 
         for (let i = 0; i < 5; i++) {
-
             tree(3 + i * 65, 48);
         }
 
@@ -1945,7 +1837,6 @@ function showPage(id) {
 function stopGame() {
 
     clearInterval(timer);
-
     timer = null;
 }
 
@@ -1974,16 +1865,37 @@ function goTo(destination) {
     const hash = "#" + destination;
 
     if (location.hash === hash) {
-
         navigate();
-
     } else {
-
         location.hash = hash;
     }
 }
 
 window.addEventListener("hashchange", navigate);
+
+document.querySelectorAll("nav a").forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        if (
+            !$("game").hidden ||
+            !$("between").hidden
+        ) {
+
+            if (!confirm("Leave and abandon this campaign?")) {
+
+                event.preventDefault();
+                return;
+            }
+        }
+
+        if (link.hash === location.hash) {
+
+            event.preventDefault();
+            navigate();
+        }
+    });
+});
 
 
 // =======================================================
@@ -2012,8 +1924,8 @@ function begin() {
 
     alias = $("nickname")
         .value
-        .trim()
         .replace(/[^A-Za-z0-9 _-]/g, "")
+        .trim()
         .slice(0, 16);
 
     roundOrder =
@@ -2022,7 +1934,6 @@ function begin() {
             : [1, 5];
 
     scores = {};
-
     lastRun = null;
 
     startRound(0);
@@ -2159,8 +2070,11 @@ function renderGame() {
         100 * (1 - g.t / DURATION) + "%";
 
     $("workerStatus").textContent =
+
         g.action
+
             ? `◆ WORKER BUSY / ${Math.max(0, g.busyUntil - g.t).toFixed(1)} MIN`
+
             : "◆ WORKER AVAILABLE";
 
     const actions = availableActions(g);
@@ -2207,7 +2121,9 @@ function renderGame() {
         button.disabled = !action;
 
         button.textContent = (
+
             action?.type ||
+
             (
                 station.state === "ready"
                     ? "remove"
@@ -2217,6 +2133,7 @@ function renderGame() {
                             ? "travel"
                             : "wait"
             )
+
         ).toUpperCase();
 
         button.setAttribute(
@@ -2275,12 +2192,15 @@ function makeBars(
     [a, b].forEach((value, index) => {
 
         const row = document.createElement("div");
+
         row.className = "barrow";
 
         const label = document.createElement("div");
+
         label.className = "barlabel";
 
         const name = document.createElement("span");
+
         name.textContent = labels[index];
 
         const number = document.createElement("b");
@@ -2293,6 +2213,7 @@ function makeBars(
         label.append(name, number);
 
         const track = document.createElement("div");
+
         track.className = "bartrack";
 
         const fill = document.createElement("i");
@@ -2312,22 +2233,35 @@ function makeBars(
     });
 }
 
+let publishAttempt = 0;
+
 async function publish(run) {
 
-    $("saveStatus").textContent = "Saving paired run...";
+    const attempt = ++publishAttempt;
+
+    $("saveStatus").textContent =
+        "Saving paired run...";
 
     $("retry").hidden = true;
 
+    const upload = saveRun(run);
+
+    // If the connection takes too long, allow the player
+    // to retry without abandoning the local score.
+
+    const timeout = new Promise(resolve => {
+        setTimeout(() => resolve("error"), 10000);
+    });
+
     const status = await Promise.race([
-
-        saveRun(run),
-
-        new Promise(resolve =>
-            setTimeout(() => resolve("error"), 10000)
-        )
+        upload,
+        timeout
     ]);
 
-    if (lastRun !== run) return;
+    if (
+        lastRun !== run ||
+        attempt !== publishAttempt
+    ) return;
 
     const messages = {
 
@@ -2347,20 +2281,46 @@ async function publish(run) {
     $("saveStatus").textContent = messages[status];
 
     $("retry").hidden = status !== "error";
+
+    // Update the status if a delayed upload subsequently succeeds.
+
+    if (status === "error") {
+
+        upload.then(finalStatus => {
+
+            if (
+                finalStatus === "shared" &&
+                lastRun === run &&
+                attempt === publishAttempt
+            ) {
+
+                $("saveStatus").textContent =
+                    messages.shared;
+
+                $("retry").hidden = true;
+            }
+        });
+    }
 }
 
 function finishCampaign() {
 
     $("res5").textContent = scores[5];
+
     $("res1").textContent = scores[1];
 
     const difference = scores[1] - scores[5];
 
     $("personal").textContent =
+
         difference > 0
+
             ? `+${difference} ADDITIONAL COMPLETIONS`
+
             : difference === 0
+
                 ? "SAME SCORE IN BOTH SHIFTS"
+
                 : `${difference} COMPLETIONS IN TARGET SHIFT`;
 
     makeBars(
@@ -2379,9 +2339,10 @@ function finishCampaign() {
     );
 
     $("insight").textContent =
-        `${(model1 / model5).toFixed(2)}× MODELED CAPACITY`;
+        `${(model1 / model5).toFixed(2)}× MODELED COMPLETIONS`;
 
     $("why").textContent =
+
         mode === "door"
 
             ? "Shorter patch wear can allow a healthcare worker to move to the next household sooner."
@@ -2475,13 +2436,19 @@ function renderLeaderboard(data, source) {
         data.length
 
             ? `${signed(difference)} completed applications across ${data.length} paired runs.` +
-              (sum.a === 0
-                  ? " Relative improvement undefined because the benchmark total is zero."
-                  : "")
+              (
+                  sum.a === 0
+                      ? " Relative improvement undefined because the benchmark total is zero."
+                      : ""
+              )
 
             : "Awaiting completed campaigns...";
 
-    makeBars($("overallBars"), sum.a, sum.b);
+    makeBars(
+        $("overallBars"),
+        sum.a,
+        sum.b
+    );
 
     renderModeStats("doorStats", "door");
 
@@ -2588,6 +2555,7 @@ function renderRanking() {
     if (!rows.length) {
 
         const tr = document.createElement("tr");
+
         const td = document.createElement("td");
 
         td.colSpan = 5;
@@ -2627,7 +2595,9 @@ function renderRanking() {
             if (column === 4) {
 
                 cell.className =
-                    run.score1 > run.score5 ? "mint" : "";
+                    run.score1 > run.score5
+                        ? "mint"
+                        : "";
             }
 
             row.append(cell);
@@ -2716,4 +2686,3 @@ connectDatabase();
 
 </body>
 </html>
-
