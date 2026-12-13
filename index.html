@@ -3,117 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#241629">
+<meta name="theme-color" content="#201422">
 <title>Four Minutes · Team 7</title>
 <style>
   :root {
     color-scheme: dark;
-    --bg: #241629;
-    --panel: #331f35;
-    --ink: #fff3e4;
-    --muted: #e4c6d7;
-    --accent: #ffa28d;
-    --gold: #ffdf97;
-    --line: #84546e;
+    --cream: #fff3df;
+    --gold: #ffe098;
+    --muted: #e6c6d5;
+    --coral: #ffa48f;
+    --line: #83536e;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body {
     margin: 0;
     min-height: 100vh;
-    color: var(--ink);
-    background: radial-gradient(ellipse at top, #512f47, var(--bg) 65%);
+    background: radial-gradient(ellipse at 28% 0, #553047, #201422 65%);
+    color: var(--cream);
     font: 1rem/1.5 system-ui, sans-serif;
   }
-  main { max-width: 1100px; margin: auto; padding: clamp(17px, 5vw, 52px); }
-  header, nav, .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  header { justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
-  nav a { padding: 5px 8px; border-radius: 6px; text-decoration: none; }
-  nav a[aria-current="page"] { background: #633d58; color: var(--ink); }
+  main { max-width: 1100px; margin: auto; padding: clamp(16px, 4vw, 50px); }
+  header, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  header { justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  nav a { border-radius: 6px; padding: 4px 8px; text-decoration: none; }
+  nav a[aria-current="page"] { background: #643e59; color: var(--cream); }
   a { color: var(--gold); }
   h1, h2, p { margin: 0; }
-  h1 { font-size: clamp(3rem, 10vw, 7rem); line-height: .88; letter-spacing: -.08em; }
-  h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.15; }
-  .kicker { font-size: .78rem; font-weight: 850; letter-spacing: .09em; color: var(--gold); }
+  h1 { font-size: clamp(3rem, 9vw, 6.8rem); letter-spacing: -.075em; line-height: .9; }
+  h2 { font-size: clamp(1.24rem, 3vw, 2rem); line-height: 1.2; }
+  .kicker { font-size: .78rem; letter-spacing: .12em; font-weight: 850; color: var(--gold); }
   .muted { color: var(--muted); }
-  .small { font-size: .87rem; }
-  .stack { display: grid; gap: 13px; }
-  .game { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; margin-top: 24px; }
-  .copy { align-content: center; padding: 12px 0; }
-  input, button { font: inherit; min-height: 48px; border-radius: 9px; padding: 9px 13px; }
-  input { width: 100%; background: #291b2e; color: var(--ink); border: 1px solid #ab788f; }
-  button { background: var(--accent); color: #301726; border: 0; font-weight: 850; cursor: pointer; }
+  .small { font-size: .85rem; }
+  .stack { display: grid; gap: 14px; }
+  .game { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .copy { align-content: center; padding: 14px 0; }
+  input, button { min-height: 48px; padding: 10px 14px; border-radius: 8px; font: inherit; }
+  input { width: 100%; background: #2b1c2e; color: var(--cream); border: 1px solid #ad7797; }
+  button { border: 0; color: #30192b; background: var(--coral); font-weight: 800; cursor: pointer; }
   button:disabled { opacity: .55; cursor: default; }
-  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .scene {
-    position: relative; isolation: isolate; overflow: hidden;
-    min-height: 360px; border: 1px solid var(--line); border-radius: 16px;
-    background: #422b47;
-    --depth: 0px; --camera: 0px; --flash: #ffbaac;
-  }
-  .land {
-    position: absolute; inset: 0 0 -36px;
-    transform: translateY(var(--camera));
-    transition: transform 800ms cubic-bezier(.2,.8,.2,1);
-  }
+  :is(input,button,a):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .scene { position: relative; isolation: isolate; min-height: 390px; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 16px; background: #3f2a46;
+    --depth: 0%; --camera: 0px; --flare: #ffbeaa; }
+  .land { position: absolute; inset: 0 0 -35px; transform: translateY(var(--camera));
+    transition: transform 900ms cubic-bezier(.2,.8,.2,1); }
   .band { position: absolute; inset-inline: 0; }
-  .surface { top: 30%; height: 16%; background: #c66d63; }
-  .middle { top: 46%; height: 22%; background: #a05172; }
-  .deep { top: 68%; bottom: 0; background: #63385d; }
-  .texture {
-    position: absolute; inset: 30% 0 0;
-    background: radial-gradient(#fff5 1.5px,transparent 2px) 0 0 / 20px 19px;
-  }
-  .patch {
-    position: absolute; z-index: 2; top: 13%; left: 50%;
-    width: 122px; height: 23px; border: 2px solid #43273e; border-radius: 8px;
-    background: #ffe1b6; display: flex; justify-content: space-evenly;
-    transform: translate(-50%, var(--depth));
-    transition: transform 800ms cubic-bezier(.2,.85,.2,1);
-  }
-  .patch i { width: 13px; height: 30px; margin-top: 18px; background: #ffe1b6; clip-path: polygon(0 0,100% 0,50% 100%); }
-  .ripple {
-    position: absolute; left: calc(50% - 10px); top: 17%;
-    width: 20px; height: 20px; border: 2px solid var(--flash);
-    border-radius: 50%; opacity: 0;
-  }
-  .scene[data-tier="repeat"] { --depth: 61px; --flash: #ffb09d; }
-  .scene[data-tier="pair"] { --depth: 119px; --camera: -10px; --flash: #ffc9bd; }
-  .scene[data-tier="unique"] { --depth: 170px; --camera: -24px; --flash: #ffe49e; }
-  .scene.animate .ripple { animation: pulse 1050ms 460ms ease-out both; }
+  .surface { top: 29%; height: 13%; background: #cb7768; }
+  .middle { top: 42%; height: 25%; background: #a05474; }
+  .deep { top: 67%; bottom: 0; background: radial-gradient(ellipse at 50% 65%, #885475, #55324f); }
+  .grain { position: absolute; inset: 29% 0 0;
+    background: radial-gradient(#ffe1bc55 1px, transparent 2px) 0 0 / 18px 21px; }
+  .needle-track { position: absolute; inset: 8% 0 27%; z-index: 2; pointer-events: none; }
+  .patch { position: absolute; left: 50%; top: var(--depth); width: 116px; height: 22px;
+    transform: translateX(-50%); border: 2px solid #4b2d45; border-radius: 8px;
+    background: #ffe2b2; display: flex; justify-content: space-evenly;
+    transition: top 900ms cubic-bezier(.2,.8,.2,1); }
+  .patch i { width: 12px; height: 27px; margin-top: 19px; background: #ffe2b2;
+    clip-path: polygon(0 0,100% 0,50% 100%); }
+  .wave { position: absolute; top: calc(var(--depth) + 31px); left: calc(50% - 12px);
+    width: 24px; height: 24px; border: 2px solid var(--flare); border-radius: 50%; opacity: 0; }
+  .scene.reveal .wave { animation: pulse 900ms 760ms both; }
+  .scene.legendary { --flare: #ffe897; }
+  .scene.legendary .land { animation: flash 550ms 800ms both; }
   @keyframes pulse {
-    from { opacity: .86; transform: translateY(var(--depth)) scale(.8); }
-    to { opacity: 0; transform: translateY(var(--depth)) scale(14); }
+    from { opacity: .95; transform: scale(.7); }
+    to { opacity: 0; transform: scale(12); }
   }
-  .scene-note { position: absolute; top: 10px; left: 12px; font-size: .72rem; color: var(--muted); }
-  .result {
-    position: absolute; z-index: 3; inset: auto 10px 10px;
-    background: #22152aef; border: 1px solid var(--line);
-    border-radius: 10px; padding: 12px;
-  }
+  @keyframes flash { 50% { filter: brightness(1.35); } }
+  .scene-caption { position: absolute; top: 10px; left: 12px; color: var(--muted); font-size: .73rem; }
+  .result { position: absolute; z-index: 3; inset: auto 10px 10px; padding: 12px;
+    border-radius: 10px; border: 1px solid var(--line); background: #231529ee; }
   .result strong { display: block; font-size: 1.45rem; overflow-wrap: anywhere; }
+
   .wall { margin-top: 24px; }
-  .wall h1 { font-size: clamp(2.7rem, 7vw, 5rem); }
-  .cloud {
-    min-height: 170px; padding: 20px; border: 1px solid var(--line); border-radius: 14px;
-    background: var(--panel); display: flex; flex-wrap: wrap;
-    align-items: center; justify-content: center; gap: 10px;
-  }
-  .cluster {
-    display: inline-flex; gap: 8px; align-items: center; overflow-wrap: anywhere;
-    max-width: 100%; background: #503049; color: var(--ink);
-    border: 1px solid #ba819e; border-radius: 12px; padding: 8px 12px;
-    animation: appear 320ms ease-out;
-  }
-  .cluster.mine { border-color: var(--gold); }
+  .wall h1 { font-size: clamp(2.8rem, 8vw, 5rem); }
+  .cloud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 10px; min-height: 170px; padding: 18px; background: #331f35;
+    border: 1px solid var(--line); border-radius: 14px; }
+  .cluster { display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+    overflow-wrap: anywhere; padding: 8px 11px; border: 1px solid #ab7292;
+    border-radius: 11px; background: #54314d; }
   .cluster small { color: var(--gold); white-space: nowrap; }
-  @keyframes appear { from { opacity: .4; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
-  .takeaway { border-left: 4px solid var(--accent); padding: 12px 16px; background: var(--panel); }
-  #status { margin-top: 12px; color: var(--gold); min-height: 1.5em; }
+  .takeaway { border-left: 4px solid var(--coral); padding: 12px 15px; background: #331f35; }
+  #status { min-height: 1.5em; margin-top: 12px; color: var(--gold); }
   @media (max-width: 700px) {
     .game { grid-template-columns: 1fr; gap: 12px; }
-    .scene { min-height: 320px; }
-    .scene[data-tier="unique"] { --depth: 143px; }
+    .scene { min-height: 305px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -126,7 +103,7 @@
     <span class="kicker">TEAM 7 · EVERY MINUTE COUNTS</span>
     <nav aria-label="Game pages">
       <a id="playLink" href="#play">Play</a>
-      <a id="wallLink" href="#answers">Answer Wall <span id="navCount"></span></a>
+      <a id="wallLink" href="#answers">Answer Wall <span id="count"></span></a>
     </nav>
   </header>
 
@@ -136,25 +113,26 @@
       <h2>What’s something you could actually finish in four minutes?</h2>
       <form id="form" class="stack">
         <label for="answer">Your answer</label>
-        <input id="answer" maxlength="64" required autocomplete="off" placeholder="e.g. Make coffee">
-        <button id="send" type="submit" disabled>Reveal my rarity</button>
+        <input id="answer" maxlength="64" required autocomplete="off" placeholder="Think beyond the obvious">
+        <button id="send" type="submit" disabled>Check my answer</button>
       </form>
-      <p class="muted small">One answer per browser. Answers appear on the shared wall. Leave out names and personal details.</p>
-      <div class="actions"><a href="#answers">See the Answer Wall</a></div>
+      <p class="muted small">One accepted answer per browser. AI checks your response. The shared wall shows grouped answers. Leave out personal details.</p>
+      <a href="#answers">See the Answer Wall</a>
     </div>
-
     <div id="scene" class="scene">
       <div class="land" aria-hidden="true">
         <div class="band surface"></div><div class="band middle"></div>
-        <div class="band deep"></div><div class="texture"></div>
+        <div class="band deep"></div><div class="grain"></div>
       </div>
-      <div class="patch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="ripple" aria-hidden="true"></div>
-      <p class="scene-note">Illustrated rarity meter · depth is symbolic</p>
+      <div class="needle-track" aria-hidden="true">
+        <div class="patch"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="wave"></div>
+      </div>
+      <p class="scene-caption">Illustrated cross-section · depth is symbolic</p>
       <div class="result" aria-live="polite">
-        <p id="tier" class="kicker">YOUR RARITY</p>
-        <strong id="resultAnswer">Rarer answers go deeper.</strong>
-        <p id="comparison" class="muted small">Matching answers grow the same cluster.</p>
+        <p id="tier" class="kicker">DEPTH SCORE</p>
+        <strong id="score">How deep can you go?</strong>
+        <p id="feedback" class="muted small">Rarer valid answers go deeper.</p>
       </div>
     </div>
   </section>
@@ -163,12 +141,9 @@
     <h1>Answer Wall.</h1>
     <p id="totals" class="muted">Connecting…</p>
     <div id="cloud" class="cloud" aria-label="Shared answer clusters"></div>
-    <p class="takeaway"><strong>What four minutes can change.</strong> In our paired model, mean door-to-door completions rose from <strong>35.9 to 51.8 per eight-hour shift</strong> when patch wear fell from five minutes to one.</p>
-    <div class="actions"><a href="#play">Back to the question</a></div>
+    <p class="takeaway"><strong>What four minutes can change.</strong> Our paired door-to-door model went from <strong>35.9 to 51.8 mean completed applications per eight-hour shift</strong> when modeled patch wear fell from five minutes to one.</p>
   </section>
-
-  <p id="status" role="status">Connecting to Firebase…</p>
-  <button id="retry" type="button" hidden>Retry connection</button>
+  <p id="status" role="status">Connecting…</p>
 </main>
 
 <script type="module">
@@ -178,188 +153,129 @@ const config = {
   authDomain: "optimized-mnrp.firebaseapp.com",
   databaseURL: "https://optimized-mnrp-default-rtdb.firebaseio.com",
   projectId: "optimized-mnrp",
-  appId: "1:838875076442:web:9615aef45c2831d5f0c563"
+  appId: "1:838875076442:web:9615aef45c2831d5f0a4aa82452729"
 };
-const ANSWER_PATH = "fourMinutesAnswers";
-const el = id => document.getElementById(id);
-const aliases = new Map([
-  ["brew coffee", "make coffee"],
-  ["brew a coffee", "make coffee"],
-  ["make a coffee", "make coffee"],
-  ["make a cup of coffee", "make coffee"],
-  ["brew a cup of coffee", "make coffee"],
-  ["brush my teeth", "brush teeth"],
-  ["brush your teeth", "brush teeth"],
-  ["send a text message", "send a text"]
-]);
+// The app ID below is the registered web app associated with this project.
+config.appId = "1:838875076442:web:9615aef45c2831d5f0c563";
 
-let api, uid, answersRef;
-let answers = {};
-let ready = false;
-let connected = false;
-let submitting = false;
-let displayed = false;
-
-function keyFor(value) {
-  const key = value.normalize("NFKC").toLowerCase().replace(/[’']/g, "")
-    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ").replace(/\\s+/g, " ").trim();
-  return aliases.get(key) || key;
-}
-
-function buildGroups() {
-  const groups = new Map();
-  for (const entry of Object.values(answers)) {
-    if (typeof entry?.text !== "string") continue;
-    const key = keyFor(entry.text);
-    if (!key) continue;
-    if (!groups.has(key)) groups.set(key, { label: entry.text, count: 0 });
-    groups.get(key).count++;
-  }
-  return groups;
-}
-
-function renderWall() {
-  const groups = buildGroups();
-  const rows = [...groups.entries()].sort((a, b) =>
-    b[1].count - a[1].count || a[1].label.localeCompare(b[1].label));
-  const total = rows.reduce((sum, entry) => sum + entry[1].count, 0);
-  const ownKey = answers[uid] ? keyFor(answers[uid].text) : null;
-  el("navCount").textContent = total ? \`(\${total})\` : "";
-  el("totals").textContent = \`\${total} responses · \${rows.length} distinct clusters\`;
-  el("cloud").replaceChildren();
-
-  if (!rows.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "The first answer starts the wall.";
-    el("cloud").append(empty);
-  }
-  for (const [key, group] of rows) {
-    const chip = document.createElement("span");
-    chip.className = key === ownKey ? "cluster mine" : "cluster";
-    chip.style.fontSize = Math.min(40, 16 + 6 * Math.log2(group.count)) + "px";
-    const label = document.createElement("span");
-    label.textContent = group.label;
-    const count = document.createElement("small");
-    count.textContent = "×" + group.count;
-    chip.append(label, count);
-    el("cloud").append(chip);
-  }
-}
-
-function reveal(entry) {
-  // Count matching responses in submission order. UID breaks timestamp ties.
-  const ownKey = keyFor(entry.text);
-  const rank = Object.entries(answers).filter(([id, previous]) =>
-    typeof previous?.text === "string" &&
-    keyFor(previous.text) === ownKey &&
-    (previous.createdAt < entry.createdAt ||
-      (previous.createdAt === entry.createdAt && id <= uid))
-  ).length;
-  const level = rank <= 1 ? "unique" : rank === 2 ? "pair" : "repeat";
-  const scene = el("scene");
-  scene.dataset.tier = level;
-  scene.classList.remove("animate");
-  void scene.offsetWidth;
-  scene.classList.add("animate");
-
-  el("tier").textContent = rank <= 1 ? "ONE OF A KIND" : rank === 2 ? "RARE PAIR" : "REPEAT ANSWER";
-  el("resultAnswer").textContent = entry.text;
-  el("comparison").textContent = rank <= 1
-    ? "You were the first to give this answer."
-    : \`You were match #\${rank} for this answer. Your cluster grew.\`;
-  displayed = true;
-}
-
-function updateControls() {
-  const submitted = Boolean(answers[uid]);
-  el("form").hidden = submitted && !submitting;
-  el("send").disabled = !ready || !connected || submitting || submitted;
-}
+const $ = id => document.getElementById(id);
+let judge;
+let submitted = false;
+let busy = false;
 
 function route() {
   const wall = location.hash === "#answers";
-  el("play").hidden = wall;
-  el("wall").hidden = !wall;
-  el("playLink").setAttribute("aria-current", wall ? "false" : "page");
-  el("wallLink").setAttribute("aria-current", wall ? "page" : "false");
+  $("play").hidden = wall;
+  $("wall").hidden = !wall;
+  $("playLink").setAttribute("aria-current", wall ? "false" : "page");
+  $("wallLink").setAttribute("aria-current", wall ? "page" : "false");
 }
-window.addEventListener("hashchange", route);
+addEventListener("hashchange", route);
 route();
 
-el("form").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!ready || !connected || submitting || answers[uid]) return;
-
-  const answer = el("answer").value.trim();
-  if (!keyFor(answer) || answer.length > 64) {
-    el("status").textContent = "Enter a short answer with at least one letter or number.";
-    return;
+function renderWall(data) {
+  const clusters = Object.values(data || {}).sort((a, b) =>
+    b.count - a.count || a.label.localeCompare(b.label));
+  const total = clusters.reduce((sum, item) => sum + item.count, 0);
+  $("count").textContent = total ? "(" + total + ")" : "";
+  $("totals").textContent = total + " accepted answers · " + clusters.length + " clusters";
+  $("cloud").replaceChildren();
+  if (!clusters.length) $("cloud").textContent = "The first accepted answer starts the wall.";
+  for (const item of clusters) {
+    const chip = document.createElement("span");
+    chip.className = "cluster";
+    chip.style.fontSize = Math.min(40, 16 + 6 * Math.log2(item.count)) + "px";
+    const label = document.createElement("span");
+    label.textContent = item.label;
+    const count = document.createElement("small");
+    count.textContent = "×" + item.count;
+    chip.append(label, count);
+    $("cloud").append(chip);
   }
+}
 
-  submitting = true;
-  updateControls();
-  el("status").textContent = "Saving your answer…";
+function reveal(result, animate) {
+  submitted = true;
+  $("form").hidden = true;
+  const scene = $("scene");
+  scene.classList.toggle("legendary", result.depth >= 85);
+  scene.classList.toggle("reveal", animate);
+  scene.style.setProperty("--depth", (10 + result.depth * .66) + "%");
+  scene.style.setProperty("--camera", (-result.depth * .29) + "px");
+  const tier = result.depth >= 85 ? "RARE FIND" : result.depth >= 55 ? "UNCOMMON" : "FAMILIAR";
+  $("tier").textContent = tier;
+  $("score").textContent = result.depth + " / 100 · " + result.label;
+  $("feedback").textContent = result.matchesBefore === 0
+    ? "First accepted match when you answered."
+    : result.matchesBefore + " accepted matches before yours.";
+  $("status").textContent = "Saved to the Answer Wall.";
+}
+
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!judge || busy || submitted) return;
+  const answer = $("answer").value.trim();
+  if (!answer) return;
+  busy = true;
+  $("send").disabled = true;
+  $("status").textContent = "Checking your answer…";
   try {
-    await api.set(api.child(answersRef, uid), {
-      text: answer,
-      createdAt: api.serverTimestamp()
-    });
-    const snapshot = await api.get(answersRef);
-    answers = snapshot.val() || {};
-    if (answers[uid]) {
-      reveal(answers[uid]);
+    const { data } = await judge({ answer });
+    if (data.accepted) {
+      reveal(data, true);
       if (matchMedia("(max-width:700px)").matches) {
-        el("scene").scrollIntoView({ block: "nearest" });
+        $("scene").scrollIntoView({ block: "nearest" });
       }
+    } else {
+      $("tier").textContent = "TRY AGAIN";
+      $("score").textContent = "That one didn’t land.";
+      $("feedback").textContent = data.message;
+      $("status").textContent = "You can try a different answer.";
+      $("answer").focus();
     }
-    renderWall();
-    el("status").textContent = "Answer saved. Check the wall to see your cluster.";
   } catch (error) {
     console.error(error);
-    el("status").textContent = \`Could not confirm your answer. \${error.code || error.message}\`;
+    $("status").textContent = error.message || "The answer could not be checked.";
   } finally {
-    submitting = false;
-    updateControls();
+    busy = false;
+    $("send").disabled = submitted;
   }
 });
 
-function showConnectionError(error) {
-  console.error(error);
-  el("status").textContent = \`Firebase could not connect. \${error.code || error.message}\`;
-  el("retry").hidden = false;
-}
-el("retry").onclick = () => location.reload();
-
 async function boot() {
-  const [{ initializeApp }, { getAuth, signInAnonymously }, database] = await Promise.all([
+  const [apps, authApi, dbApi, functionsApi] = await Promise.all([
     import(sdk + "firebase-app.js"),
     import(sdk + "firebase-auth.js"),
-    import(sdk + "firebase-database.js")
+    import(sdk + "firebase-database.js"),
+    import(sdk + "firebase-functions.js")
   ]);
-  api = database;
-  const app = initializeApp(config);
-  const auth = getAuth(app);
+  const app = apps.initializeApp(config);
+  const auth = authApi.getAuth(app);
   await auth.authStateReady();
-  uid = (auth.currentUser || (await signInAnonymously(auth)).user).uid;
+  const user = auth.currentUser || (await authApi.signInAnonymously(auth)).user;
+  const db = dbApi.getDatabase(app);
+  const resultRef = dbApi.ref(db, "fourMinutesV3/players/" + user.uid + "/result");
+  const saved = await dbApi.get(resultRef);
 
-  const db = api.getDatabase(app);
-  answersRef = api.ref(db, ANSWER_PATH);
-  api.onValue(api.ref(db, ".info/connected"), snapshot => {
-    connected = snapshot.val() === true;
-    updateControls();
-    if (!connected) el("status").textContent = "Waiting for a Firebase connection…";
-    else if (ready && !submitting) el("status").textContent = "";
+  judge = functionsApi.httpsCallable(
+    functionsApi.getFunctions(app, "us-central1"), "checkFourMinuteAnswer"
+  );
+  if (saved.exists()) reveal(saved.val(), false);
+  else {
+    $("send").disabled = false;
+    $("status").textContent = "";
+  }
+  dbApi.onValue(dbApi.ref(db, "fourMinutesV3/clusters"), snapshot => {
+    renderWall(snapshot.val());
+  }, error => {
+    $("totals").textContent = "Answer Wall unavailable: " + (error.code || error.message);
   });
-  api.onValue(answersRef, snapshot => {
-    answers = snapshot.val() || {};
-    ready = true;
-    if (answers[uid] && !submitting && !displayed) reveal(answers[uid]);
-    renderWall();
-    updateControls();
-    if (connected && !submitting) el("status").textContent = "";
-  }, showConnectionError);
 }
-boot().catch(showConnectionError);
+
+boot().catch(error => {
+  console.error(error);
+  $("status").textContent = "Could not start: " + (error.code || error.message);
+});
 </script>
 </body>
 </html>
