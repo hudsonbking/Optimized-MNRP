@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#240e25">
+<title>Four Minutes · Team 7</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:dark;--ink:#fff4e7;--gold:#ffdb87;--pink:#ffa38f;--muted:#efc7d9}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#743d52,#240e25 75%);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:clamp(16px,5vw,55px)}
+header{display:flex;justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}.hero{margin:30px 0 20px}.stack{display:grid;gap:12px}
+h1{font-size:clamp(3rem,10vw,7rem);line-height:.92;letter-spacing:-.075em}
+h2{font-size:clamp(1.25rem,4vw,2.25rem);line-height:1.15;overflow-wrap:anywhere}
+.gold{color:var(--gold);font-weight:800}.muted{color:var(--muted)}
+.card{background:#391b38;border:1px solid #81506d;border-radius:18px;padding:16px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr 1.25fr;align-items:start}
+.actions,.row{display:flex;gap:8px;flex-wrap:wrap}.row{justify-content:space-between;align-items:center}
+.row span{min-width:0;max-width:80%;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;padding:10px 13px;min-height:44px;border-radius:9px}
+button{color:#281226;background:var(--pink);border:0;font-weight:800;cursor:pointer}
+button.secondary{color:var(--ink);background:#65405b}button:disabled{opacity:.55;cursor:default}
+input,textarea{width:100%;background:#2b132d;color:var(--ink);border:1px solid #a37292}
+textarea{min-height:130px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold)}
+.timer{font-size:1.65rem;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.scene{height:280px;overflow:hidden;position:relative;border-radius:12px;background:#482339}
+.layer{position:absolute;inset-inline:0}.l1{top:30%;height:15%;background:#d77a69}.l2{top:45%;height:22%;background:#a94e69}
+.l3{top:67%;bottom:0;background:radial-gradient(ellipse at 35% 68%,#cf7e73,#713456 70%)}
+.texture{position:absolute;inset:30% 0 0;background:radial-gradient(#fff3 1px,transparent 2px) 0 0/16px 16px}
+.patch{position:absolute;z-index:2;top:6%;left:50%;width:116px;height:22px;display:flex;justify-content:space-evenly;background:#ffe1b5;border:3px solid #2f1831;border-radius:8px;transform:translate(-50%,var(--depth,0px));transition:transform 700ms cubic-bezier(.2,.8,.2,1)}
+.patch i{width:12px;height:36px;margin-top:16px;background:#ffe1b5;clip-path:polygon(0 0,100% 0,50% 100%)}
+.pulse{position:absolute;top:74%;left:calc(50% - 15px);width:30px;height:30px;border:3px solid var(--gold);border-radius:50%;opacity:0}
+.pulse.play{animation:pulse 950ms ease-out}
+@keyframes pulse{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(5)}}
+.caption{position:absolute;bottom:9px;left:10px;font-size:.79rem}
+.list{max-height:235px;overflow:auto}.list p{padding:7px 0;border-bottom:1px solid #80516b}
+#takeaway{margin-top:16px;border-left:5px solid var(--gold)}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="gold">TEAM 7 · LIVE PITCH</span><span id="connection" class="muted" role="status"></span></header>
+<div class="hero stack">
+  <h1>Four Minutes.</h1>
+  <h2>What’s something you could actually finish in four minutes?</h2>
+  <p class="muted">The rarest believable answer wins.</p>
+</div>
+<section id="host" class="grid" hidden>
+  <div class="card stack">
+    <div id="lobby" class="stack">
+      <button id="create" disabled>Create live room</button>
+      <label for="duration">Answer window in seconds</label>
+      <input id="duration" type="number" min="10" max="120" value="25">
+      <div id="share" class="stack" hidden>
+        <label for="joinLink">Audience link</label>
+        <input id="joinLink" readonly>
+        <div class="actions"><button id="copy" class="secondary">Copy link</button><button id="open">Open answers</button></div>
+      </div>
+      <button id="offline" class="secondary">Run without phones</button>
+    </div>
+    <div id="live" class="stack" hidden>
+      <p><strong id="count">0</strong> responses</p>
+      <p class="timer" id="hostClock"></p>
+      <button id="close">Close answers</button>
+    </div>
+    <div id="review" class="stack" hidden>
+      <label for="answers">Review responses</label>
+      <p class="muted">Review off-projector. Use one line per submission. Match the wording of equivalent answers and remove unsuitable entries.</p>
+      <textarea id="answers" placeholder="One answer per line"></textarea>
+      <button id="queue">Queue the reveal</button>
+    </div>
+    <div id="reveal" class="actions" hidden>
+      <button id="next">Reveal next</button><button id="finish" class="secondary">Show pitch takeaway</button>
+    </div>
+  </div>
+  <div class="card stack">
+    <div class="scene" aria-hidden="true">
+      <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+      <div class="texture"></div><div id="pulse" class="pulse"></div>
+      <div id="patch" class="patch"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="caption">Depth represents answer rarity.</p>
+    </div>
+    <p id="tier" class="gold">Waiting for answers</p>
+    <h2 id="currentAnswer" aria-live="polite">The rarer the answer, the deeper the reveal.</h2>
+    <div id="results" class="list"></div>
+  </div>
+</section>
+<section id="player" class="card stack" hidden>
+  <p id="status" role="status">Waiting for the host…</p>
+  <p id="playerClock" class="timer" aria-hidden="true"></p>
+  <form id="form" class="stack" hidden>
+    <label for="response">Your answer</label>
+    <input id="response" autocomplete="off" maxlength="64" required>
+    <button id="send">Lock in answer</button>
+  </form>
+  <p id="playerReveal" aria-live="polite"></p>
+</section>
+<section id="takeaway" class="card stack" hidden>
+  <p class="gold">TEAM 7 · DOOR-TO-DOOR WORKFLOW MODEL</p>
+  <h2>35.9 → 51.8</h2>
+  <p>Mean modeled completed applications per 8-hour door-to-door shift.</p>
+  <p class="muted">Four fewer minutes of patch wear per stop, with the same worker and modeled route conditions.</p>
+</section>
+<p id="error" role="alert"></p>
+</main>
+<script type="module">
+const el = id => document.getElementById(id);
+const visible = (id, on) => { el(id).hidden = !on; };
+const text = (id, value) => { el(id).textContent = value; };
+const params = new URLSearchParams(location.search);
+const host = params.get("host") === "1";
+const joinedRoom = params.get("room");
+const moduleBase = "https://www.gstatic.com/firebasejs/10.14.1/";
+
+let db, api, uid, stateRef, votesRef;
+let phase = "lobby";
+let state = null;
+let offset = 0;
+let busy = false;
+let offline = false;
+let submitted = false;
+let groups = [];
+let index = 0;
+
+visible("host", host);
+visible("player", !host);
+text("connection", "Connecting…");
+
+const now = () => Date.now() + offset;
+const problem = message => text("error", message);
+
+async function run(action) {
+  if (busy) return;
+  busy = true;
+  problem("");
+  try {
+    await action();
+  } catch (error) {
+    console.error(error);
+    problem("That action didn’t complete. Check Firebase access and your connection, then retry.");
+  } finally {
+    busy = false;
+  }
+}
+
+function roomRefs(id) {
+  stateRef = api.ref(db, `fourMinuteRooms/${id}/state`);
+  votesRef = api.ref(db, `fourMinuteRooms/${id}/votes`);
+}
+
+function takeaway() {
+  visible("takeaway", true);
+  el("takeaway").scrollIntoView({ block: "nearest" });
+}
+
+function tick() {
+  if (state?.phase !== "open") return;
+  const remaining = Math.max(0, Math.ceil((state.closesAt - now()) / 1000));
+  text(host ? "hostClock" : "playerClock", `${remaining}s`);
+  if (!host && remaining === 0 && !submitted) {
+    visible("form", false);
+    text("status", "Time’s up. Watch the projector.");
+  }
+}
+setInterval(tick, 150);
+
+el("create").onclick = () => run(async () => {
+  if (!uid || stateRef || offline) return;
+  const room = api.push(api.ref(db, "fourMinuteRooms"));
+  await api.set(api.ref(db, `fourMinuteRooms/${room.key}/state`), {
+    host: uid, phase: "lobby", closesAt: 0, revealLabel: ""
+  });
+  roomRefs(room.key);
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("room", room.key);
+  el("joinLink").value = url.href;
+  visible("share", true);
+  el("create").disabled = true;
+  el("offline").disabled = true;
+  api.onValue(votesRef, snap => text("count", snap.size), error => {
+    console.error(error);
+    problem("Could not read the room’s response count.");
+  });
+});
+
+el("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el("joinLink").value);
+    text("copy", "Copied!");
+  } catch {
+    el("joinLink").select();
+    problem("Copy the selected audience link.");
+  }
+};
+
+el("open").onclick = () => run(async () => {
+  if (!stateRef || phase !== "lobby") return;
+  const duration = Number(el("duration").value);
+  if (!Number.isInteger(duration) || duration < 10 || duration > 120) {
+    problem("Enter an answer window from 10 to 120 seconds.");
+    return;
+  }
+  const next = { phase: "open", closesAt: Math.round(now() + duration * 1000) };
+  await api.update(stateRef, next);
+  phase = "open";
+  state = next;
+  visible("lobby", false);
+  visible("live", true);
+  tick();
+});
+
+function review(answers) {
+  visible("lobby", false);
+  visible("live", false);
+  el("answers").value = answers.join("\n");
+  visible("review", true);
+}
+
+el("close").onclick = () => run(async () => {
+  if (phase === "open") {
+    await api.update(stateRef, { phase: "locked" });
+    phase = "locked";
+    state = { phase };
+  }
+  if (phase !== "locked") return;
+  const snap = await api.get(votesRef);
+  const answers = [];
+  snap.forEach(child => { answers.push(child.val().text); });
+  review(answers);
+});
+
+el("offline").onclick = () => {
+  if (stateRef || busy) return;
+  offline = true;
+  text("connection", "Offline round");
+  review([]);
+};
+
+const key = value => value.normalize("NFKC").toLowerCase()
+  .replace(/[’']/g, "").replace(/[^\p{L}\p{N}\s]/gu, " ")
+  .replace(/\s+/g, " ").trim();
+
+el("queue").onclick = () => {
+  const counts = new Map();
+  for (const raw of el("answers").value.split(/\r?\n/)) {
+    const answer = raw.trim().slice(0, 64);
+    const id = key(answer);
+    if (!id) continue;
+    if (!counts.has(id)) counts.set(id, { answer, count: 0 });
+    counts.get(id).count++;
+  }
+  groups = [...counts.values()].sort((a, b) => b.count - a.count || a.answer.localeCompare(b.answer));
+  index = 0;
+  visible("review", false);
+  visible("reveal", true);
+  el("next").disabled = groups.length === 0;
+  text("tier", "Ready to reveal");
+  text("currentAnswer", groups.length ? `${groups.length} distinct answers` : "No answers to reveal.");
+};
+
+el("next").onclick = () => run(async () => {
+  const group = groups[index];
+  if (!group) return;
+  const tiers = [...new Set(groups.map(g => g.count))];
+  const rank = tiers.indexOf(group.count);
+  const rarest = rank === tiers.length - 1;
+  const level = tiers.length === 1 ? 1 : rank / (tiers.length - 1);
+  const revealLabel = `${group.answer} · ${group.count} ${group.count === 1 ? "person" : "people"}`;
+
+  if (!offline) await api.update(stateRef, { phase: "reveal", revealLabel });
+  el("patch").style.setProperty("--depth", `${25 + level * 155}px`);
+  text("tier", group.count === 1 ? "ONE OF A KIND" : rarest ? "RAREST TIER" : rank === 0 ? "COMMON" : "UNCOMMON");
+  text("currentAnswer", revealLabel);
+  const item = document.createElement("p");
+  item.textContent = revealLabel;
+  el("results").append(item);
+  el("results").scrollTop = el("results").scrollHeight;
+  const pulse = el("pulse");
+  pulse.classList.remove("play");
+  if (rarest) {
+    void pulse.offsetWidth;
+    pulse.classList.add("play");
+  }
+  index++;
+  el("next").disabled = index >= groups.length;
+});
+
+el("finish").onclick = () => run(async () => {
+  if (!offline) await api.update(stateRef, { phase: "finished" });
+  el("next").disabled = true;
+  el("finish").disabled = true;
+  takeaway();
+});
+
+function renderPlayer(value) {
+  state = value;
+  visible("form", false);
+  text("playerClock", "");
+  if (!state) {
+    text("status", "Room not found. Ask the host for the current link.");
+  } else if (state.phase === "open") {
+    text("status", submitted ? "Answer locked in!" : "Enter one short answer.");
+    visible("form", !submitted && now() < state.closesAt);
+    tick();
+  } else if (state.phase === "locked") {
+    text("status", "Answers are closed. Watch the projector.");
+  } else if (state.phase === "reveal") {
+    text("status", "The reveal");
+    text("playerReveal", state.revealLabel);
+  } else if (state.phase === "finished") {
+    text("status", "Thanks for playing.");
+    takeaway();
+  } else {
+    text("status", "You’re in. Waiting for the host to open answers.");
+  }
+}
+
+el("form").onsubmit = event => {
+  event.preventDefault();
+  run(async () => {
+    if (submitted) return;
+    if (state?.phase !== "open" || now() >= state.closesAt) {
+      problem("This round has closed.");
+      return;
+    }
+    const answer = el("response").value.trim();
+    if (!key(answer) || answer.length > 64) {
+      problem("Enter a short answer.");
+      return;
+    }
+    el("send").disabled = true;
+    try {
+      await api.set(api.child(votesRef, uid), { text: answer, submittedAt: api.serverTimestamp() });
+      submitted = true;
+      renderPlayer(state);
+    } finally {
+      el("send").disabled = false;
+    }
+  });
+};
+
+async function boot() {
+  if (!host && !/^[-\w]{20}$/.test(joinedRoom || "")) {
+    text("connection", "Audience mode");
+    text("status", "Open the room link shared by your host.");
+    return;
+  }
+
+  const [{ initializeApp }, { getAuth, signInAnonymously }, database] = await Promise.all([
+    import(moduleBase + "firebase-app.js"),
+    import(moduleBase + "firebase-auth.js"),
+    import(moduleBase + "firebase-database.js")
+  ]);
+
+  api = database;
+  const app = initializeApp({
+    apiKey: "AIzaSyCJUNjV7VYHWe3UflfWga8QcWoxi2dcYQA",
+    authDomain: "optimized-mnrp.firebaseapp.com",
+    databaseURL: "https://optimized-mnrp-default-rtdb.firebaseio.com",
+    projectId: "optimized-mnrp",
+    appId: "1:838875076442:web:9615aef45c2831d5f0c563"
+  });
+  const auth = getAuth(app);
+  await auth.authStateReady();
+  uid = (auth.currentUser || (await signInAnonymously(auth)).user).uid;
+  db = api.getDatabase(app);
+  api.onValue(api.ref(db, ".info/serverTimeOffset"), snap => { offset = snap.val() || 0; });
+  api.onValue(api.ref(db, ".info/connected"), snap => {
+    if (!offline) text("connection", snap.val() ? "Connected" : "Connecting…");
+  });
+
+  if (host) {
+    el("create").disabled = offline;
+    return;
+  }
+
+  roomRefs(joinedRoom);
+  submitted = (await api.get(api.child(votesRef, uid))).exists();
+  api.onValue(stateRef, snap => renderPlayer(snap.val()), error => {
+    console.error(error);
+    problem("Could not join this room. Ask for the current audience link.");
+  });
+}
+
+boot().catch(error => {
+  console.error(error);
+  if (offline) return;
+  text("connection", "Live mode unavailable");
+  problem(host
+    ? "Check Firebase Anonymous sign-in, or use Run without phones."
+    : "Could not connect. Ask your host for the current room link.");
+});
+</script>
+</body>
+</html>
