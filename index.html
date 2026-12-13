@@ -3,92 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#240e25">
+<meta name="theme-color" content="#241629">
 <title>Four Minutes · Team 7</title>
 <style>
   :root {
     color-scheme: dark;
-    --background: #240e25;
-    --panel: #391b38;
-    --cream: #fff5e9;
-    --muted: #e6c2d4;
-    --orange: #ff967e;
-    --gold: #ffda87;
+    --bg: #241629;
+    --panel: #331f35;
+    --ink: #fff3e4;
+    --muted: #e4c6d7;
+    --accent: #ffa28d;
+    --gold: #ffdf97;
+    --line: #84546e;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body {
     margin: 0;
-    background: radial-gradient(ellipse at top, #653443, var(--background) 68%);
-    color: var(--cream);
-    font: 1rem/1.45 system-ui, sans-serif;
     min-height: 100vh;
+    color: var(--ink);
+    background: radial-gradient(ellipse at top, #512f47, var(--bg) 65%);
+    font: 1rem/1.5 system-ui, sans-serif;
   }
-  main { max-width: 1100px; margin: auto; padding: clamp(18px, 5vw, 56px); }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  main { max-width: 1100px; margin: auto; padding: clamp(17px, 5vw, 52px); }
+  header, nav, .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header { justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  nav a { padding: 5px 8px; border-radius: 6px; text-decoration: none; }
+  nav a[aria-current="page"] { background: #633d58; color: var(--ink); }
+  a { color: var(--gold); }
   h1, h2, p { margin: 0; }
-  h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: .9; letter-spacing: -.07em; }
-  h2 { font-size: clamp(1.4rem, 4vw, 2.5rem); line-height: 1.12; }
-  .eyebrow { color: var(--gold); font-weight: 800; }
+  h1 { font-size: clamp(3rem, 10vw, 7rem); line-height: .88; letter-spacing: -.08em; }
+  h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.15; }
+  .kicker { font-size: .78rem; font-weight: 850; letter-spacing: .09em; color: var(--gold); }
   .muted { color: var(--muted); }
-  .stack { display: grid; gap: 14px; }
-  .hero { margin: 32px 0 24px; }
-  .card { background: var(--panel); padding: 18px; border: 1px solid #81506d; border-radius: 18px; }
-  .grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .actions { display: flex; flex-wrap: wrap; gap: 9px; }
-  button, input { font: inherit; border-radius: 10px; min-height: 46px; padding: 10px 14px; }
-  button {
-    color: #281226; background: var(--orange); border: 0;
-    font-weight: 800; cursor: pointer;
-  }
-  button.secondary { color: var(--cream); background: #65405b; }
-  button:disabled { opacity: .5; cursor: default; }
-  input { width: 100%; background: #2b132d; color: var(--cream); border: 1px solid #a37292; }
-  button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .clock { color: var(--gold); font-size: 2rem; font-weight: 850; font-variant-numeric: tabular-nums; }
-  .answer { overflow-wrap: anywhere; }
-  .rows { max-height: 270px; overflow: auto; display: grid; gap: 7px; }
-  .row { display: flex; justify-content: space-between; gap: 12px; }
-  .row span { overflow-wrap: anywhere; }
-  .row strong { white-space: nowrap; }
+  .small { font-size: .87rem; }
+  .stack { display: grid; gap: 13px; }
+  .game { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; margin-top: 24px; }
+  .copy { align-content: center; padding: 12px 0; }
+  input, button { font: inherit; min-height: 48px; border-radius: 9px; padding: 9px 13px; }
+  input { width: 100%; background: #291b2e; color: var(--ink); border: 1px solid #ab788f; }
+  button { background: var(--accent); color: #301726; border: 0; font-weight: 850; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .scene {
-    min-height: 300px; position: relative; overflow: hidden;
-    border-radius: 14px; background: #49233b;
-    isolation: isolate;
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: 360px; border: 1px solid var(--line); border-radius: 16px;
+    background: #422b47;
+    --depth: 0px; --camera: 0px; --flash: #ffbaac;
   }
-  .layer { position: absolute; inset-inline: 0; }
-  .layer.top { top: 30%; height: 15%; background: #d67b69; }
-  .layer.middle { top: 45%; height: 22%; background: #a84e69; }
-  .layer.bottom {
-    top: 67%; bottom: 0;
-    background: radial-gradient(ellipse at 35% 68%, #d17c71, #743856 72%);
+  .land {
+    position: absolute; inset: 0 0 -36px;
+    transform: translateY(var(--camera));
+    transition: transform 800ms cubic-bezier(.2,.8,.2,1);
   }
+  .band { position: absolute; inset-inline: 0; }
+  .surface { top: 30%; height: 16%; background: #c66d63; }
+  .middle { top: 46%; height: 22%; background: #a05172; }
+  .deep { top: 68%; bottom: 0; background: #63385d; }
   .texture {
-    position: absolute; inset: 30% 0 0; pointer-events: none;
-    background: radial-gradient(#fff2 1.5px, transparent 2px) 0 0 / 18px 18px;
+    position: absolute; inset: 30% 0 0;
+    background: radial-gradient(#fff5 1.5px,transparent 2px) 0 0 / 20px 19px;
   }
   .patch {
-    position: absolute; z-index: 2; top: 5%; left: 50%;
-    transform: translate(-50%, var(--depth, 0px));
-    transition: transform 750ms cubic-bezier(.2,.8,.2,1);
-    width: 124px; height: 23px; background: #ffe2b6;
-    border: 3px solid #2f1831; border-radius: 9px;
-    display: flex; justify-content: space-evenly;
+    position: absolute; z-index: 2; top: 13%; left: 50%;
+    width: 122px; height: 23px; border: 2px solid #43273e; border-radius: 8px;
+    background: #ffe1b6; display: flex; justify-content: space-evenly;
+    transform: translate(-50%, var(--depth));
+    transition: transform 800ms cubic-bezier(.2,.85,.2,1);
   }
-  .tip {
-    width: 13px; height: 38px; margin-top: 17px;
-    background: #ffe2b6; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  .patch i { width: 13px; height: 30px; margin-top: 18px; background: #ffe1b6; clip-path: polygon(0 0,100% 0,50% 100%); }
+  .ripple {
+    position: absolute; left: calc(50% - 10px); top: 17%;
+    width: 20px; height: 20px; border: 2px solid var(--flash);
+    border-radius: 50%; opacity: 0;
   }
-  .pulse {
-    position: absolute; z-index: 1; width: 30px; height: 30px;
-    border: 3px solid var(--gold); border-radius: 50%;
-    left: calc(50% - 15px); top: 74%; opacity: 0;
+  .scene[data-tier="repeat"] { --depth: 61px; --flash: #ffb09d; }
+  .scene[data-tier="pair"] { --depth: 119px; --camera: -10px; --flash: #ffc9bd; }
+  .scene[data-tier="unique"] { --depth: 170px; --camera: -24px; --flash: #ffe49e; }
+  .scene.animate .ripple { animation: pulse 1050ms 460ms ease-out both; }
+  @keyframes pulse {
+    from { opacity: .86; transform: translateY(var(--depth)) scale(.8); }
+    to { opacity: 0; transform: translateY(var(--depth)) scale(14); }
   }
-  .pulse.play { animation: pulse 950ms ease-out; }
-  @keyframes pulse { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(5); } }
-  .caption { position: absolute; bottom: 10px; left: 12px; color: var(--cream); font-size: .8rem; }
-  .result { border-left: 5px solid var(--gold); }
-  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .scene-note { position: absolute; top: 10px; left: 12px; font-size: .72rem; color: var(--muted); }
+  .result {
+    position: absolute; z-index: 3; inset: auto 10px 10px;
+    background: #22152aef; border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px;
+  }
+  .result strong { display: block; font-size: 1.45rem; overflow-wrap: anywhere; }
+  .wall { margin-top: 24px; }
+  .wall h1 { font-size: clamp(2.7rem, 7vw, 5rem); }
+  .cloud {
+    min-height: 170px; padding: 20px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--panel); display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: center; gap: 10px;
+  }
+  .cluster {
+    display: inline-flex; gap: 8px; align-items: center; overflow-wrap: anywhere;
+    max-width: 100%; background: #503049; color: var(--ink);
+    border: 1px solid #ba819e; border-radius: 12px; padding: 8px 12px;
+    animation: appear 320ms ease-out;
+  }
+  .cluster.mine { border-color: var(--gold); }
+  .cluster small { color: var(--gold); white-space: nowrap; }
+  @keyframes appear { from { opacity: .4; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
+  .takeaway { border-left: 4px solid var(--accent); padding: 12px 16px; background: var(--panel); }
+  #status { margin-top: 12px; color: var(--gold); min-height: 1.5em; }
+  @media (max-width: 700px) {
+    .game { grid-template-columns: 1fr; gap: 12px; }
+    .scene { min-height: 320px; }
+    .scene[data-tier="unique"] { --depth: 143px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
@@ -97,441 +123,243 @@
 <body>
 <main>
   <header>
-    <span class="eyebrow">TEAM 7 · LIVE PITCH</span>
-    <span id="connection" class="muted" role="status">Connecting…</span>
+    <span class="kicker">TEAM 7 · EVERY MINUTE COUNTS</span>
+    <nav aria-label="Game pages">
+      <a id="playLink" href="#play">Play</a>
+      <a id="wallLink" href="#answers">Answer Wall <span id="navCount"></span></a>
+    </nav>
   </header>
 
-  <div class="hero stack">
-    <h1>Four Minutes.</h1>
-    <h2>What’s something you could actually finish in four minutes?</h2>
-    <p class="muted">The rarest believable answer wins.</p>
-  </div>
-
-  <section id="host" class="grid" hidden>
-    <div class="stack">
-      <div id="controls" class="card stack">
-        <div id="lobby" class="stack">
-          <button id="create" type="button">Create live room</button>
-          <label for="duration">Answer window in seconds</label>
-          <input id="duration" type="number" min="10" max="120" value="25">
-          <div id="share" class="stack" hidden>
-            <label for="joinLink">Audience link</label>
-            <input id="joinLink" readonly>
-            <div class="actions">
-              <button id="copy" class="secondary" type="button">Copy link</button>
-              <button id="open" type="button">Open answers</button>
-            </div>
-          </div>
-          <button id="offline" class="secondary" type="button">Run without phones</button>
-        </div>
-
-        <div id="liveControls" class="stack" hidden>
-          <p><strong id="count">0</strong> responses</p>
-          <p id="hostClock" class="clock"></p>
-          <button id="lock" type="button">Close answers</button>
-        </div>
-
-        <div id="review" class="stack" hidden>
-          <p class="eyebrow">HOST REVIEW</p>
-          <p class="muted">Turn away the projector if reviewing a classroom submission. Edit answers to merge synonyms, or uncheck entries to exclude them.</p>
-          <div id="reviewRows" class="rows"></div>
-          <button id="prepare" type="button">Queue the reveal</button>
-        </div>
-
-        <div id="revealControls" class="actions" hidden>
-          <button id="next" type="button">Reveal next</button>
-          <button id="finish" class="secondary" type="button">Show pitch takeaway</button>
-        </div>
-      </div>
+  <section id="play" class="game">
+    <div class="copy stack">
+      <h1>Four Minutes.</h1>
+      <h2>What’s something you could actually finish in four minutes?</h2>
+      <form id="form" class="stack">
+        <label for="answer">Your answer</label>
+        <input id="answer" maxlength="64" required autocomplete="off" placeholder="e.g. Make coffee">
+        <button id="send" type="submit" disabled>Reveal my rarity</button>
+      </form>
+      <p class="muted small">One answer per browser. Answers appear on the shared wall. Leave out names and personal details.</p>
+      <div class="actions"><a href="#answers">See the Answer Wall</a></div>
     </div>
 
-    <div class="card stack">
-      <div class="scene" aria-label="Illustration of a patch moving through rarity levels">
-        <div class="layer top"></div>
-        <div class="layer middle"></div>
-        <div class="layer bottom"></div>
-        <div class="texture"></div>
-        <div id="pulse" class="pulse"></div>
-        <div id="patch" class="patch" aria-hidden="true">
-          <i class="tip"></i><i class="tip"></i><i class="tip"></i>
-          <i class="tip"></i><i class="tip"></i>
-        </div>
-        <p class="caption">Illustrated rarity meter · depth is symbolic</p>
+    <div id="scene" class="scene">
+      <div class="land" aria-hidden="true">
+        <div class="band surface"></div><div class="band middle"></div>
+        <div class="band deep"></div><div class="texture"></div>
       </div>
-      <p id="rarity" class="eyebrow" aria-live="polite">Waiting for answers</p>
-      <h2 id="answer" class="answer">The rarer the answer, the deeper the reveal.</h2>
-      <div id="revealed" class="rows" aria-label="Revealed answers"></div>
+      <div class="patch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ripple" aria-hidden="true"></div>
+      <p class="scene-note">Illustrated rarity meter · depth is symbolic</p>
+      <div class="result" aria-live="polite">
+        <p id="tier" class="kicker">YOUR RARITY</p>
+        <strong id="resultAnswer">Rarer answers go deeper.</strong>
+        <p id="comparison" class="muted small">Matching answers grow the same cluster.</p>
+      </div>
     </div>
   </section>
 
-  <section id="player" class="card stack" hidden>
-    <p id="playerStatus" class="muted" role="status">Waiting for the host…</p>
-    <p id="playerClock" class="clock" aria-hidden="true"></p>
-    <form id="form" class="stack" hidden>
-      <label for="response">Your answer</label>
-      <input id="response" maxlength="64" required autocomplete="off"
-             placeholder="Something you could finish in four minutes">
-      <button id="send" type="submit">Lock in answer</button>
-    </form>
-    <p id="playerReveal" class="answer" aria-live="polite"></p>
+  <section id="wall" class="wall stack" hidden>
+    <h1>Answer Wall.</h1>
+    <p id="totals" class="muted">Connecting…</p>
+    <div id="cloud" class="cloud" aria-label="Shared answer clusters"></div>
+    <p class="takeaway"><strong>What four minutes can change.</strong> In our paired model, mean door-to-door completions rose from <strong>35.9 to 51.8 per eight-hour shift</strong> when patch wear fell from five minutes to one.</p>
+    <div class="actions"><a href="#play">Back to the question</a></div>
   </section>
 
-  <section id="takeaway" class="card stack result" hidden>
-    <p class="eyebrow">TEAM 7 · PAIRED WORKFLOW MODEL</p>
-    <h2>35.9 → 51.8</h2>
-    <p>Mean modeled completed applications per 8-hour door-to-door shift.</p>
-    <p class="muted">Four fewer minutes of patch wear per stop. Same worker and modeled route conditions.</p>
-  </section>
-
-  <p id="error" class="muted" role="alert"></p>
+  <p id="status" role="status">Connecting to Firebase…</p>
+  <button id="retry" type="button" hidden>Retry connection</button>
 </main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getDatabase, ref, push, set, get, onValue, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-const firebaseConfig = {
+const sdk = "https://www.gstatic.com/firebasejs/10.14.1/";
+const config = {
   apiKey: "AIzaSyCJUNjV7VYHWe3UflfWga8QcWoxi2dcYQA",
   authDomain: "optimized-mnrp.firebaseapp.com",
   databaseURL: "https://optimized-mnrp-default-rtdb.firebaseio.com",
   projectId: "optimized-mnrp",
   appId: "1:838875076442:web:9615aef45c2831d5f0c563"
 };
+const ANSWER_PATH = "fourMinutesAnswers";
+const el = id => document.getElementById(id);
+const aliases = new Map([
+  ["brew coffee", "make coffee"],
+  ["brew a coffee", "make coffee"],
+  ["make a coffee", "make coffee"],
+  ["make a cup of coffee", "make coffee"],
+  ["brew a cup of coffee", "make coffee"],
+  ["brush my teeth", "brush teeth"],
+  ["brush your teeth", "brush teeth"],
+  ["send a text message", "send a text"]
+]);
 
-const $ = id => document.getElementById(id);
-const params = new URLSearchParams(location.search);
-const isHost = params.get("host") === "1";
-const joinId = params.get("room");
-const validRoom = id => typeof id === "string" && /^[-\w]{20}$/.test(id);
+let api, uid, answersRef;
+let answers = {};
+let ready = false;
+let connected = false;
+let submitting = false;
+let displayed = false;
 
-let uid, db, roomId, votesRef, stateRef;
-let currentState = null;
-let offset = 0;
-let busy = false;
-let submitted = false;
-let offline = false;
-let reviewed = [];
-let groups = [];
-let revealIndex = 0;
-let hostPhase = "lobby";
-
-$("host").hidden = !isHost;
-$("player").hidden = isHost;
-$("create").disabled = true;
-
-function fail(message, error) {
-  $("error").textContent = message;
-  if (error) console.error(error);
-}
-function now() { return Date.now() + offset; }
-
-async function exclusive(action) {
-  if (busy) return;
-  busy = true;
-  $("error").textContent = "";
-  try {
-    await action();
-  } catch (error) {
-    fail("Firebase could not complete that action. Check the connection and database rules, then retry.", error);
-  } finally {
-    busy = false;
-  }
+function keyFor(value) {
+  const key = value.normalize("NFKC").toLowerCase().replace(/[’']/g, "")
+    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ").replace(/\\s+/g, " ").trim();
+  return aliases.get(key) || key;
 }
 
-function showTakeaway() {
-  $("takeaway").hidden = false;
-  $("takeaway").scrollIntoView({ behavior: "auto", block: "nearest" });
-}
-
-function tick() {
-  if (currentState?.phase !== "open") return;
-  const remaining = Math.max(0, Math.ceil((currentState.closesAt - now()) / 1000));
-  $("hostClock").textContent = `${remaining}s`;
-  $("playerClock").textContent = `${remaining}s`;
-  if (!remaining && !isHost) {
-    $("form").hidden = true;
-    if (!submitted) $("playerStatus").textContent = "Time’s up. Watch the projector.";
-  }
-}
-setInterval(tick, 150);
-
-function useRoom(id) {
-  roomId = id;
-  votesRef = ref(db, `fourMinuteRooms/${id}/votes`);
-  stateRef = ref(db, `fourMinuteRooms/${id}/state`);
-}
-
-$("create").onclick = () => exclusive(async () => {
-  if (!uid || roomId || offline) return;
-
-  const room = push(ref(db, "fourMinuteRooms"));
-  await set(ref(db, `${room.path.toString().replace(/^\//, "")}/state`), {
-    host: uid, phase: "lobby", closesAt: 0, revealLabel: ""
-  });
-  useRoom(room.key);
-
-  const url = new URL(location.href);
-  url.search = "";
-  url.hash = "";
-  url.searchParams.set("room", roomId);
-  $("joinLink").value = url.href;
-  $("share").hidden = false;
-  $("create").disabled = true;
-  $("offline").disabled = true;
-
-  onValue(votesRef, snapshot => {
-    $("count").textContent = snapshot.size;
-  }, error => fail("Could not read room responses.", error));
-});
-
-$("copy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText($("joinLink").value);
-    $("copy").textContent = "Copied";
-  } catch {
-    $("joinLink").select();
-    fail("Select and copy the audience link.");
-  }
-};
-
-$("open").onclick = () => exclusive(async () => {
-  if (hostPhase !== "lobby" || !stateRef) return;
-  const duration = Number($("duration").value);
-  if (!Number.isInteger(duration) || duration < 10 || duration > 120) {
-    fail("Choose an answer window between 10 and 120 seconds.");
-    return;
-  }
-  const closesAt = Math.floor(now() + duration * 1000);
-  await update(stateRef, { phase: "open", closesAt });
-  hostPhase = "open";
-  currentState = { phase: "open", closesAt };
-  $("lobby").hidden = true;
-  $("liveControls").hidden = false;
-  tick();
-});
-
-$("lock").onclick = () => exclusive(async () => {
-  if (!["open", "locked"].includes(hostPhase)) return;
-  // The host can retry reading responses if the close write succeeded first.
-  if (hostPhase === "open") {
-    await update(stateRef, { phase: "locked" });
-    hostPhase = "locked";
-    currentState.phase = "locked";
-  }
-  const snapshot = await get(votesRef);
-  const text = [];
-  snapshot.forEach(child => text.push(child.val().text));
-  openReview(text);
-});
-
-$("offline").onclick = () => {
-  if (busy || roomId) return;
-  offline = true;
-  openReview([]);
-  const field = document.createElement("textarea");
-  field.id = "manualAnswers";
-  field.rows = 5;
-  field.placeholder = "Type answers called out by the room, one per line.";
-  field.setAttribute("aria-label", "Offline responses");
-  $("reviewRows").append(field);
-};
-
-function openReview(answers) {
-  $("lobby").hidden = true;
-  $("liveControls").hidden = true;
-  $("review").hidden = false;
-  $("reviewRows").replaceChildren();
-  reviewed = answers.map(answer => {
-    const row = document.createElement("div");
-    row.className = "row";
-
-    const keep = document.createElement("input");
-    keep.type = "checkbox";
-    keep.checked = true;
-    keep.style.width = "20px";
-    keep.setAttribute("aria-label", "Include this answer");
-
-    const field = document.createElement("input");
-    field.value = answer;
-    field.maxLength = 64;
-    field.setAttribute("aria-label", "Edit or standardize this answer");
-
-    row.append(keep, field);
-    $("reviewRows").append(row);
-    return { keep, field };
-  });
-}
-
-function answerKey(value) {
-  return value.normalize("NFKC").toLowerCase()
-    .replace(/[’']/g, "")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ").trim();
-}
-
-$("prepare").onclick = () => {
-  const answers = offline
-    ? ($("manualAnswers")?.value ?? "").split(/\n/)
-    : reviewed.filter(row => row.keep.checked).map(row => row.field.value);
-  const byAnswer = new Map();
-  for (const raw of answers) {
-    const label = raw.trim().slice(0, 64);
-    const key = answerKey(label);
+function buildGroups() {
+  const groups = new Map();
+  for (const entry of Object.values(answers)) {
+    if (typeof entry?.text !== "string") continue;
+    const key = keyFor(entry.text);
     if (!key) continue;
-    if (!byAnswer.has(key)) byAnswer.set(key, { label, count: 0 });
-    byAnswer.get(key).count++;
+    if (!groups.has(key)) groups.set(key, { label: entry.text, count: 0 });
+    groups.get(key).count++;
   }
+  return groups;
+}
 
-  groups = [...byAnswer.values()].sort((a, b) =>
-    b.count - a.count || a.label.localeCompare(b.label));
-  revealIndex = 0;
-  $("review").hidden = true;
-  $("revealControls").hidden = false;
-  $("rarity").textContent = "Ready to reveal";
-  $("answer").textContent = groups.length
-    ? `${groups.length} distinct answers`
-    : "No answers to score. You can still show the takeaway.";
-  $("next").disabled = groups.length === 0;
-};
+function renderWall() {
+  const groups = buildGroups();
+  const rows = [...groups.entries()].sort((a, b) =>
+    b[1].count - a[1].count || a[1].label.localeCompare(b[1].label));
+  const total = rows.reduce((sum, entry) => sum + entry[1].count, 0);
+  const ownKey = answers[uid] ? keyFor(answers[uid].text) : null;
+  el("navCount").textContent = total ? \`(\${total})\` : "";
+  el("totals").textContent = \`\${total} responses · \${rows.length} distinct clusters\`;
+  el("cloud").replaceChildren();
 
-$("next").onclick = () => exclusive(async () => {
-  const group = groups[revealIndex];
-  if (!group) return;
-  const levels = [...new Set(groups.map(item => item.count))];
-  const tier = levels.indexOf(group.count);
-  const fraction = levels.length === 1 ? 1 : tier / (levels.length - 1);
-  const lowestCount = levels[levels.length - 1];
-  const label = group.count === 1 ? "ONE OF A KIND"
-    : group.count === lowestCount ? "RAREST TIER"
-    : tier === 0 ? "COMMON" : "UNCOMMON";
-
-  if (!offline) {
-    await update(stateRef, {
-      phase: "reveal",
-      revealLabel: `${group.label} · ${group.count} ${group.count === 1 ? "person" : "people"}`
-    });
+  if (!rows.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "The first answer starts the wall.";
+    el("cloud").append(empty);
   }
-
-  $("patch").style.setProperty("--depth", `${25 + 150 * fraction}px`);
-  $("rarity").textContent = label;
-  $("answer").textContent = group.label;
-
-  const row = document.createElement("div");
-  row.className = "row";
-  const name = document.createElement("span");
-  name.textContent = group.label;
-  const count = document.createElement("strong");
-  count.textContent = String(group.count);
-  row.append(name, count);
-  $("revealed").append(row);
-  row.scrollIntoView({ block: "nearest" });
-
-  const pulse = $("pulse");
-  pulse.classList.remove("play");
-  if (group.count === lowestCount) {
-    void pulse.offsetWidth;
-    pulse.classList.add("play");
-  }
-  revealIndex++;
-  $("next").disabled = revealIndex >= groups.length;
-});
-
-$("finish").onclick = () => exclusive(async () => {
-  if (!offline) await update(stateRef, { phase: "finished" });
-  $("next").disabled = true;
-  $("finish").disabled = true;
-  showTakeaway();
-});
-
-function renderPlayer(state) {
-  currentState = state;
-  $("form").hidden = true;
-  $("playerClock").textContent = "";
-  if (!state) {
-    $("playerStatus").textContent = "Room not found. Ask for the current link.";
-    return;
-  }
-  if (state.phase === "open") {
-    $("playerStatus").textContent = submitted ? "Answer locked in!" : "Think fast. Enter one short answer.";
-    $("form").hidden = submitted || now() >= state.closesAt;
-    tick();
-  } else if (state.phase === "locked") {
-    $("playerStatus").textContent = "Answers are closed. Watch the projector.";
-  } else if (state.phase === "reveal") {
-    $("playerStatus").textContent = "The reveal";
-    $("playerReveal").textContent = state.revealLabel;
-  } else if (state.phase === "finished") {
-    $("playerStatus").textContent = "Thanks for playing.";
-    showTakeaway();
-  } else {
-    $("playerStatus").textContent = "You’re in. Waiting for the host to open answers.";
+  for (const [key, group] of rows) {
+    const chip = document.createElement("span");
+    chip.className = key === ownKey ? "cluster mine" : "cluster";
+    chip.style.fontSize = Math.min(40, 16 + 6 * Math.log2(group.count)) + "px";
+    const label = document.createElement("span");
+    label.textContent = group.label;
+    const count = document.createElement("small");
+    count.textContent = "×" + group.count;
+    chip.append(label, count);
+    el("cloud").append(chip);
   }
 }
 
-$("form").onsubmit = event => {
+function reveal(entry) {
+  // Count matching responses in submission order. UID breaks timestamp ties.
+  const ownKey = keyFor(entry.text);
+  const rank = Object.entries(answers).filter(([id, previous]) =>
+    typeof previous?.text === "string" &&
+    keyFor(previous.text) === ownKey &&
+    (previous.createdAt < entry.createdAt ||
+      (previous.createdAt === entry.createdAt && id <= uid))
+  ).length;
+  const level = rank <= 1 ? "unique" : rank === 2 ? "pair" : "repeat";
+  const scene = el("scene");
+  scene.dataset.tier = level;
+  scene.classList.remove("animate");
+  void scene.offsetWidth;
+  scene.classList.add("animate");
+
+  el("tier").textContent = rank <= 1 ? "ONE OF A KIND" : rank === 2 ? "RARE PAIR" : "REPEAT ANSWER";
+  el("resultAnswer").textContent = entry.text;
+  el("comparison").textContent = rank <= 1
+    ? "You were the first to give this answer."
+    : \`You were match #\${rank} for this answer. Your cluster grew.\`;
+  displayed = true;
+}
+
+function updateControls() {
+  const submitted = Boolean(answers[uid]);
+  el("form").hidden = submitted && !submitting;
+  el("send").disabled = !ready || !connected || submitting || submitted;
+}
+
+function route() {
+  const wall = location.hash === "#answers";
+  el("play").hidden = wall;
+  el("wall").hidden = !wall;
+  el("playLink").setAttribute("aria-current", wall ? "false" : "page");
+  el("wallLink").setAttribute("aria-current", wall ? "page" : "false");
+}
+window.addEventListener("hashchange", route);
+route();
+
+el("form").addEventListener("submit", async event => {
   event.preventDefault();
-  if (busy || submitted) return;
-  const field = $("response");
-  const text = field.value.trim();
-  if (!answerKey(text) || text.length > 64) {
-    fail("Enter a short answer before submitting.");
+  if (!ready || !connected || submitting || answers[uid]) return;
+
+  const answer = el("answer").value.trim();
+  if (!keyFor(answer) || answer.length > 64) {
+    el("status").textContent = "Enter a short answer with at least one letter or number.";
     return;
   }
 
-  exclusive(async () => {
-    if (currentState?.phase !== "open" || now() >= currentState.closesAt) {
-      fail("This round has closed.");
-      return;
+  submitting = true;
+  updateControls();
+  el("status").textContent = "Saving your answer…";
+  try {
+    await api.set(api.child(answersRef, uid), {
+      text: answer,
+      createdAt: api.serverTimestamp()
+    });
+    const snapshot = await api.get(answersRef);
+    answers = snapshot.val() || {};
+    if (answers[uid]) {
+      reveal(answers[uid]);
+      if (matchMedia("(max-width:700px)").matches) {
+        el("scene").scrollIntoView({ block: "nearest" });
+      }
     }
-    $("send").disabled = true;
-    try {
-      await set(ref(db, `fourMinuteRooms/${roomId}/votes/${uid}`), {
-        text, submittedAt: serverTimestamp()
-      });
-      submitted = true;
-      renderPlayer(currentState);
-    } finally {
-      $("send").disabled = false;
-    }
-  });
-};
+    renderWall();
+    el("status").textContent = "Answer saved. Check the wall to see your cluster.";
+  } catch (error) {
+    console.error(error);
+    el("status").textContent = \`Could not confirm your answer. \${error.code || error.message}\`;
+  } finally {
+    submitting = false;
+    updateControls();
+  }
+});
+
+function showConnectionError(error) {
+  console.error(error);
+  el("status").textContent = \`Firebase could not connect. \${error.code || error.message}\`;
+  el("retry").hidden = false;
+}
+el("retry").onclick = () => location.reload();
 
 async function boot() {
-  if (!isHost && !validRoom(joinId)) {
-    $("connection").textContent = "Audience mode";
-    $("playerStatus").textContent = "Open the room link shared by your host.";
-    return;
-  }
-  const app = initializeApp(firebaseConfig);
+  const [{ initializeApp }, { getAuth, signInAnonymously }, database] = await Promise.all([
+    import(sdk + "firebase-app.js"),
+    import(sdk + "firebase-auth.js"),
+    import(sdk + "firebase-database.js")
+  ]);
+  api = database;
+  const app = initializeApp(config);
   const auth = getAuth(app);
   await auth.authStateReady();
-  uid = (auth.currentUser ?? (await signInAnonymously(auth)).user).uid;
-  db = getDatabase(app);
+  uid = (auth.currentUser || (await signInAnonymously(auth)).user).uid;
 
-  onValue(ref(db, ".info/serverTimeOffset"), snap => { offset = snap.val() ?? 0; });
-  onValue(ref(db, ".info/connected"), snap => {
-    $("connection").textContent = snap.val() ? "Connected" : "Connecting…";
+  const db = api.getDatabase(app);
+  answersRef = api.ref(db, ANSWER_PATH);
+  api.onValue(api.ref(db, ".info/connected"), snapshot => {
+    connected = snapshot.val() === true;
+    updateControls();
+    if (!connected) el("status").textContent = "Waiting for a Firebase connection…";
+    else if (ready && !submitting) el("status").textContent = "";
   });
-
-  if (isHost) {
-    if (!offline) $("create").disabled = false;
-    return;
-  }
-
-  useRoom(joinId);
-  submitted = (await get(ref(db, `fourMinuteRooms/${roomId}/votes/${uid}`))).exists();
-  onValue(stateRef, snapshot => renderPlayer(snapshot.val()), error => {
-    fail("Could not join this room. Ask the host to share the link again.", error);
-  });
+  api.onValue(answersRef, snapshot => {
+    answers = snapshot.val() || {};
+    ready = true;
+    if (answers[uid] && !submitting && !displayed) reveal(answers[uid]);
+    renderWall();
+    updateControls();
+    if (connected && !submitting) el("status").textContent = "";
+  }, showConnectionError);
 }
-
-boot().catch(error => {
-  $("connection").textContent = "Live mode unavailable";
-  fail(isHost
-    ? "Check Firebase Anonymous sign-in and database rules, or use Run without phones."
-    : "Could not connect. You can still play by calling out an answer in the room.", error);
-});
+boot().catch(showConnectionError);
 </script>
 </body>
 </html>
