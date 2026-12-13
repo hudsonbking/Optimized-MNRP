@@ -1,3472 +1,537 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eee5cd">
-<title>Patch Quest — Every Minute Counts</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#240e25">
+<title>Four Minutes · Team 7</title>
 <style>
-:root{
-    --paper:#eee5cd;
-    --light:#fff5da;
-    --ink:#34483d;
-    --green:#52735a;
-    --darkgreen:#385344;
-    --sage:#9caf8c;
-    --orange:#c98154;
-    --gold:#dfba74;
-    --brown:#897356;
-    --line:#b8a784;
-    --shadow:#b4a17c;
-    --muted:#827762;
-    --pixel:'Press Start 2P',monospace;
-    --game:'VT323',monospace;
-    --mono:'Space Mono',monospace;
-}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-
-body{
-    margin:0;
-    min-height:100vh;
-    color:var(--ink);
-    font:14px/1.65 var(--mono);
-    background-color:var(--paper);
-    background-image:
-        radial-gradient(#c7b99b55 1px,transparent 1px);
-    background-size:6px 6px;
-}
-
-button,input,a{-webkit-tap-highlight-color:transparent}
-button,input{font:inherit}
-button{touch-action:manipulation}
-a{color:var(--darkgreen)}
-canvas{image-rendering:pixelated;display:block}
-
-#app{
-    max-width:650px;
-    margin:auto;
-    padding:0 18px 40px;
-}
-
-#app.wide{max-width:1120px}
-
-header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:18px 0;
-    border-bottom:2px dashed var(--line);
-    gap:12px;
-}
-
-.brand{
-    font-family:var(--pixel);
-    font-size:11px;
-    color:var(--ink);
-    text-decoration:none;
-    line-height:1.8;
-}
-
-.brand small{
-    display:block;
-    font:18px var(--game);
-    color:var(--muted);
-}
-
-.header-actions{
-    display:flex;
-    align-items:center;
-    gap:8px;
-}
-
-.icon-button{
-    width:40px;
-    height:36px;
-    min-height:36px;
-    padding:0;
-    font:22px var(--game);
-}
-
-.nav-link{
-    font:20px var(--game);
-    text-decoration:none;
-    border-bottom:2px solid var(--green);
-}
-
-.statusline{
-    display:flex;
-    justify-content:space-between;
-    padding:10px 0;
-    font:18px var(--game);
-    color:var(--muted);
-}
-
-#connection{color:var(--green)}
-
-h1,h2,h3{
-    font-family:var(--pixel);
-    line-height:1.7;
-}
-
-h1{
-    font-size:clamp(25px,6vw,42px);
-    letter-spacing:-2px;
-    margin:16px 0 10px;
-}
-
-h2{
-    font-size:clamp(17px,4vw,26px);
-    letter-spacing:-1px;
-}
-
-h3{font-size:11px}
-p{margin:10px 0}
-.center{text-align:center}
-.small{font-size:11px;color:var(--muted)}
-.orange{color:var(--orange)}
-.green{color:var(--green)}
-
-.eyebrow{
-    font:20px var(--game);
-    letter-spacing:1px;
-    color:var(--muted);
-}
-
-.subtitle{
-    font:26px var(--game);
-    color:var(--brown);
-    margin:4px 0 15px;
-}
-
-button{
-    color:var(--ink);
-    background:var(--light);
-    border:2px solid var(--ink);
-    box-shadow:0 4px 0 var(--shadow);
-    cursor:pointer;
-    min-height:44px;
-    padding:10px 14px;
-    transition:transform .08s,background .1s;
-}
-
-button:hover:not(:disabled){
-    background:#fff9e9;
-}
-
-button:active:not(:disabled){
-    transform:translateY(3px);
-    box-shadow:0 1px 0 var(--shadow);
-}
-
-button:disabled{
-    cursor:default;
-    opacity:.55;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible{
-    outline:3px solid var(--orange);
-    outline-offset:4px;
-}
-
-.primary{
-    width:100%;
-    display:block;
-    background:var(--green);
-    color:var(--light);
-    border:3px solid var(--ink);
-    box-shadow:0 5px 0 #34483d;
-    font-family:var(--pixel);
-    font-size:11px;
-    line-height:1.9;
-    padding:17px 10px;
-    margin:18px 0 12px;
-}
-
-.primary:hover:not(:disabled){
-    background:#618364;
-}
-
-.secondary{
-    width:100%;
-    display:block;
-    font:23px var(--game);
-    margin:10px 0;
-}
-
-.ghost{
-    display:block;
-    margin:12px auto;
-    border:0;
-    background:transparent;
-    box-shadow:none;
-    font:20px var(--game);
-    color:var(--muted);
-}
-
-.frame{
-    border:4px solid var(--ink);
-    padding:4px;
-    background:var(--light);
-    box-shadow:0 5px 0 var(--shadow);
-    position:relative;
-}
-
-.frame::before,
-.frame::after{
-    content:"";
-    width:8px;
-    height:8px;
-    position:absolute;
-    background:var(--gold);
-    border:2px solid var(--ink);
-    z-index:2;
-}
-
-.frame::before{top:-5px;left:-5px}
-.frame::after{bottom:-5px;right:-5px}
-
-.frame canvas{width:100%;height:auto}
-
-.scene-label{
-    position:absolute;
-    top:13px;
-    left:13px;
-    color:var(--light);
-    background:var(--ink);
-    padding:4px 9px;
-    font:18px var(--game);
-    letter-spacing:.5px;
-}
-
-.scene-bottom{
-    position:absolute;
-    bottom:12px;
-    left:12px;
-    right:12px;
-    display:flex;
-    justify-content:space-between;
-    pointer-events:none;
-    color:var(--light);
-    font:18px var(--game);
-    text-shadow:2px 2px var(--ink);
-}
-
-.title-area{
-    text-align:center;
-    padding:10px 0 16px;
-}
-
-.description{
-    max-width:460px;
-    margin:10px auto 20px;
-    font:23px/1.2 var(--game);
-}
-
-.panel{
-    padding:17px;
-    background:var(--light);
-    border:2px solid var(--line);
-    box-shadow:0 4px 0 var(--shadow);
-    margin:16px 0;
-}
-
-.panel-title{
-    font:24px var(--game);
-    border-bottom:2px dashed var(--line);
-    padding-bottom:8px;
-    margin-bottom:12px;
-}
-
-label{
-    font:21px var(--game);
-    display:block;
-    margin-bottom:5px;
-}
-
-input{
-    width:100%;
-    border:2px solid var(--line);
-    background:#f9f0d8;
-    padding:12px;
-    color:var(--ink);
-    font-size:16px;
-    border-radius:0;
-}
-
-.modes{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-    margin:12px 0;
-}
-
-.mode-card{
-    position:relative;
-    text-align:left;
-    padding:5px;
-    border:2px solid var(--line);
-    background:var(--light);
-}
-
-.mode-card canvas{
-    width:100%;
-    border:1px solid var(--line);
-}
-
-.mode-card.selected{
-    border:3px solid var(--darkgreen);
-    background:#e2e8cb;
-    padding:4px;
-}
-
-.mode-card .check{
-    position:absolute;
-    right:10px;
-    top:10px;
-    background:var(--light);
-    color:var(--green);
-    padding:0 6px;
-    font:24px var(--game);
-    display:none;
-}
-
-.mode-card.selected .check{display:block}
-
-.mode-copy{padding:12px 8px}
-
-.mode-copy strong{
-    display:block;
-    font:24px/1 var(--game);
-}
-
-.mode-copy small{
-    display:block;
-    color:var(--muted);
-    font:18px/1.15 var(--game);
-    margin-top:6px;
-}
-
-.mode-copy .chapter{
-    font:16px var(--game);
-    color:var(--orange);
-    margin-bottom:5px;
-}
-
-.route{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:7px;
-    margin:22px 0;
-}
-
-.route-dot{
-    width:15px;
-    height:15px;
-    border:2px solid var(--brown);
-    background:var(--gold);
-    box-shadow:2px 2px var(--shadow);
-}
-
-.route-dot.done{
-    background:var(--green);
-    border-color:var(--darkgreen);
-}
-
-.route-line{
-    width:25px;
-    height:2px;
-    background:var(--line);
-}
-
-.round-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    margin:10px 0;
-}
-
-.round-badge{
-    font:20px var(--game);
-    padding:4px 10px;
-    background:#d4c6a8;
-    border:2px solid var(--line);
-}
-
-.round-badge.target{
-    background:var(--gold);
-    border-color:var(--orange);
-}
-
-.hud{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:8px;
-    margin:15px 0 10px;
-}
-
-.hud-cell{
-    background:var(--light);
-    border:2px solid var(--line);
-    padding:8px;
-    text-align:center;
-    box-shadow:0 3px 0 var(--shadow);
-}
-
-.hud-cell small{
-    display:block;
-    font:17px var(--game);
-    color:var(--muted);
-}
-
-.hud-cell strong{
-    display:block;
-    font:36px/1.1 var(--game);
-    color:var(--ink);
-}
-
-.hud-cell.accent strong{color:var(--orange)}
-
-.meter{
-    height:15px;
-    background:#cdbf9e;
-    border:2px solid var(--ink);
-    overflow:hidden;
-}
-
-.meter i{
-    display:block;
-    height:100%;
-    width:100%;
-    background:repeating-linear-gradient(
-        90deg,
-        var(--green) 0 10px,
-        #6c8a65 10px 12px
-    );
-}
-
-#workerStatus{
-    font:20px var(--game);
-    margin:12px 0;
-    color:var(--green);
-}
-
-.station{
-    display:grid;
-    grid-template-columns:1fr auto;
-    align-items:center;
-    gap:8px;
-    background:var(--light);
-    border:2px solid var(--line);
-    padding:11px;
-    margin:9px 0;
-    box-shadow:0 3px 0 var(--shadow);
-}
-
-.station.ready{
-    border-color:var(--green);
-    background:#dce5c6;
-}
-
-.station .label{
-    font:24px var(--game);
-}
-
-.station .detail{
-    font:19px var(--game);
-    color:var(--muted);
-}
-
-.station button{
-    min-width:100px;
-    font:24px var(--game);
-    background:var(--gold);
-    border-color:var(--brown);
-}
-
-.station.ready button{
-    background:var(--green);
-    color:var(--light);
-}
-
-.station button:disabled{
-    background:#ddd1b6;
-}
-
-.station .meter{
-    grid-column:1/-1;
-    height:10px;
-    border:1px solid var(--line);
-}
-
-.station .meter i{
-    background:var(--orange);
-}
-
-.callout{
-    border-left:5px solid var(--green);
-    padding:9px 14px;
-    background:#e1e7cc;
-    font:22px/1.2 var(--game);
-    margin:14px 0;
-}
-
-.metrics{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin:15px 0;
-}
-
-.metrics>div{
-    background:var(--light);
-    border:2px solid var(--line);
-    padding:14px;
-    box-shadow:0 3px 0 var(--shadow);
-}
-
-.metrics small{
-    display:block;
-    color:var(--muted);
-    font:18px var(--game);
-}
-
-.metrics strong{
-    display:block;
-    font:45px/1.2 var(--game);
-}
-
-.metrics .accent strong{
-    color:var(--orange);
-}
-
-.huge{
-    font:100px/1 var(--game);
-    color:var(--green);
-    margin:15px 0;
-}
-
-.result-seal{
-    display:inline-block;
-    border:3px double var(--green);
-    color:var(--green);
-    padding:8px 15px;
-    font:20px var(--game);
-    transform:rotate(-3deg);
-}
-
-.bar-row{margin:14px 0}
-
-.bar-label{
-    display:flex;
-    justify-content:space-between;
-    font:20px var(--game);
-}
-
-.bar-track{
-    height:21px;
-    background:#e0d5bb;
-    border:2px solid var(--line);
-    margin-top:5px;
-}
-
-.bar-track i{
-    display:block;
-    height:100%;
-    background:repeating-linear-gradient(
-        90deg,#8b9c89 0 11px,#748a77 11px 13px
-    );
-}
-
-.bar-track .new{
-    background:repeating-linear-gradient(
-        90deg,#d39860 0 11px,#bd8053 11px 13px
-    );
-}
-
-.dashboard-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
-}
-
-.dashboard-metrics{
-    grid-template-columns:repeat(4,1fr);
-}
-
-.tabs{
-    display:flex;
-    gap:8px;
-    margin:12px 0;
-}
-
-.tabs button{
-    flex:1;
-    font:21px var(--game);
-}
-
-.tabs .active{
-    color:var(--light);
-    background:var(--green);
-}
-
-.table-wrap{overflow-x:auto}
-
-table{
-    border-collapse:collapse;
-    width:100%;
-    white-space:nowrap;
-    font:22px var(--game);
-}
-
-th,td{
-    border-bottom:2px dashed var(--line);
-    text-align:right;
-    padding:10px 7px;
-}
-
-th{
-    font-weight:normal;
-    color:var(--muted);
-    font-size:18px;
-}
-
-th:nth-child(2),
-td:nth-child(2){
-    text-align:left;
-}
-
-td:nth-child(4){color:var(--orange)}
-
-details{
-    border-top:2px dashed var(--line);
-    padding-top:12px;
-    margin:20px 0;
-}
-
-summary{
-    cursor:pointer;
-    font:22px var(--game);
-}
-
-details p{
-    font-size:12px;
-    color:var(--muted);
-}
-
-footer{
-    margin-top:30px;
-    padding:18px 0;
-    border-top:2px dashed var(--line);
-    text-align:center;
-    color:var(--muted);
-    font-size:10px;
-}
-
-footer strong{
-    display:block;
-    color:var(--ink);
-    font:23px var(--game);
-}
-
-@media(max-width:600px){
-    #app{padding:0 14px 28px}
-    .dashboard-grid{grid-template-columns:1fr;gap:0}
-    .dashboard-metrics{grid-template-columns:1fr 1fr}
-    .header-actions{gap:6px}
-    .mode-copy{padding:9px 5px}
-    .mode-copy strong{font-size:21px}
-    .mode-copy small{font-size:17px}
-    .station button{min-width:85px}
-}
-
-@media(prefers-reduced-motion:reduce){
-    *{transition:none!important}
-}
+  :root {
+    color-scheme: dark;
+    --background: #240e25;
+    --panel: #391b38;
+    --cream: #fff5e9;
+    --muted: #e6c2d4;
+    --orange: #ff967e;
+    --gold: #ffda87;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #653443, var(--background) 68%);
+    color: var(--cream);
+    font: 1rem/1.45 system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  main { max-width: 1100px; margin: auto; padding: clamp(18px, 5vw, 56px); }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: .9; letter-spacing: -.07em; }
+  h2 { font-size: clamp(1.4rem, 4vw, 2.5rem); line-height: 1.12; }
+  .eyebrow { color: var(--gold); font-weight: 800; }
+  .muted { color: var(--muted); }
+  .stack { display: grid; gap: 14px; }
+  .hero { margin: 32px 0 24px; }
+  .card { background: var(--panel); padding: 18px; border: 1px solid #81506d; border-radius: 18px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  button, input { font: inherit; border-radius: 10px; min-height: 46px; padding: 10px 14px; }
+  button {
+    color: #281226; background: var(--orange); border: 0;
+    font-weight: 800; cursor: pointer;
+  }
+  button.secondary { color: var(--cream); background: #65405b; }
+  button:disabled { opacity: .5; cursor: default; }
+  input { width: 100%; background: #2b132d; color: var(--cream); border: 1px solid #a37292; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .clock { color: var(--gold); font-size: 2rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+  .answer { overflow-wrap: anywhere; }
+  .rows { max-height: 270px; overflow: auto; display: grid; gap: 7px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row span { overflow-wrap: anywhere; }
+  .row strong { white-space: nowrap; }
+  .scene {
+    min-height: 300px; position: relative; overflow: hidden;
+    border-radius: 14px; background: #49233b;
+    isolation: isolate;
+  }
+  .layer { position: absolute; inset-inline: 0; }
+  .layer.top { top: 30%; height: 15%; background: #d67b69; }
+  .layer.middle { top: 45%; height: 22%; background: #a84e69; }
+  .layer.bottom {
+    top: 67%; bottom: 0;
+    background: radial-gradient(ellipse at 35% 68%, #d17c71, #743856 72%);
+  }
+  .texture {
+    position: absolute; inset: 30% 0 0; pointer-events: none;
+    background: radial-gradient(#fff2 1.5px, transparent 2px) 0 0 / 18px 18px;
+  }
+  .patch {
+    position: absolute; z-index: 2; top: 5%; left: 50%;
+    transform: translate(-50%, var(--depth, 0px));
+    transition: transform 750ms cubic-bezier(.2,.8,.2,1);
+    width: 124px; height: 23px; background: #ffe2b6;
+    border: 3px solid #2f1831; border-radius: 9px;
+    display: flex; justify-content: space-evenly;
+  }
+  .tip {
+    width: 13px; height: 38px; margin-top: 17px;
+    background: #ffe2b6; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .pulse {
+    position: absolute; z-index: 1; width: 30px; height: 30px;
+    border: 3px solid var(--gold); border-radius: 50%;
+    left: calc(50% - 15px); top: 74%; opacity: 0;
+  }
+  .pulse.play { animation: pulse 950ms ease-out; }
+  @keyframes pulse { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(5); } }
+  .caption { position: absolute; bottom: 10px; left: 12px; color: var(--cream); font-size: .8rem; }
+  .result { border-left: 5px solid var(--gold); }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
 </style>
 </head>
-
 <body>
-
-<main id="app">
-
-<header>
-    <a class="brand" href="#home">
-        PATCH QUEST
-        <small>Every minute counts</small>
-    </a>
-
-    <div class="header-actions">
-        <button id="sound" class="icon-button"
-            aria-label="Toggle game sound">♪×</button>
-
-        <a href="#leaderboard" id="nav" class="nav-link">
-            Rankings ↗
-        </a>
-    </div>
-</header>
-
-<div class="statusline">
-    <span id="connection">Connecting...</span>
-    <span>TEAM 07 · UVA</span>
-</div>
-
-<!-- HOME -->
-
-<section id="home">
-
-    <div class="frame">
-        <canvas id="hero" width="320" height="180"></canvas>
-
-        <div class="scene-label">
-            A small journey. A bigger impact.
-        </div>
-
-        <div class="scene-bottom">
-            <span>THE VACCINATION ADVENTURE</span>
-            <span>01</span>
-        </div>
-    </div>
-
-    <div class="title-area">
-
-        <div class="eyebrow">✦ THE GLOBAL HEALTH CHALLENGE ✦</div>
-
-        <h1>PATCH QUEST<span class="orange">.</span></h1>
-
-        <div class="subtitle">
-            Every minute counts.
-        </div>
-
-        <p class="description">
-            You're a community vaccinator.
-            Same resources. Two technologies.
-            How many patients can you reach?
-        </p>
-
-    </div>
-
-    <div class="panel">
-
-        <label for="nickname">Your adventurer name</label>
-
-        <input id="nickname"
-            maxlength="16"
-            autocomplete="off"
-            placeholder="Enter a nickname...">
-
-        <p class="small">
-            Optional alias. Completed scores are publicly
-            shared on the classroom leaderboard.
-        </p>
-
-        <div class="panel-title">
-            Choose your adventure
-        </div>
-
-        <div class="modes">
-
-            <button class="mode-card selected" id="door"
-                aria-pressed="true">
-
-                <canvas id="doorArt" width="160" height="100"></canvas>
-
-                <span class="check">✓</span>
-
-                <div class="mode-copy">
-                    <div class="chapter">CHAPTER I</div>
-                    <strong>The village</strong>
-                    <small>Door-to-door vaccination campaign</small>
-                </div>
-            </button>
-
-            <button class="mode-card" id="clinic"
-                aria-pressed="false">
-
-                <canvas id="clinicArt" width="160" height="100"></canvas>
-
-                <span class="check">✓</span>
-
-                <div class="mode-copy">
-                    <div class="chapter">CHAPTER II</div>
-                    <strong>The clinic</strong>
-                    <small>Manage three patients in parallel</small>
-                </div>
-            </button>
-
-        </div>
-
-        <button class="primary" id="start">
-            BEGIN YOUR JOURNEY ▶
-        </button>
-
-        <div class="center small">
-            Two 30-second shifts · No account required
-        </div>
-
-    </div>
-
-    <details>
-        <summary>How to play</summary>
-
-        <p>
-            One real second represents one simulated minute.
-            Complete as many patch applications as possible
-            during each 30-minute simulated shift.
-        </p>
-
-        <p>
-            You will play with a clinically studied five-minute
-            patch benchmark and a proposed one-minute patch.
-            The order is randomized.
-        </p>
-
-        <p>
-            Village: travel to a household, apply a patch,
-            wait, remove the patch, and continue.
-        </p>
-
-        <p>
-            Clinic: apply patches while other patients wait.
-            Remember to remove completed patches.
-            Only one staff action can occur at a time.
-        </p>
-
-        <p>
-            Assumptions: two minutes of travel, one minute
-            for preparation and application, and one minute
-            for removal and documentation.
-            Separate supervision is assumed in the clinic.
-        </p>
-
-        <p>
-            This is an educational workflow simulation.
-            Comparable vaccine performance is hypothetical.
-            Post-vaccination observation is not modeled.
-        </p>
-    </details>
-
-</section>
-
-<!-- GAME -->
-
-<section id="game" hidden>
-
-    <div class="round-header">
-        <div id="roundLabel" class="eyebrow"></div>
-        <div id="wearLabel" class="round-badge"></div>
-    </div>
-
-    <div class="frame">
-
-        <canvas id="world" width="320" height="180"></canvas>
-
-        <div class="scene-label" id="worldLabel"></div>
-
-        <div class="scene-bottom">
-            <span id="sceneStatus">Your journey begins...</span>
-            <span>✦</span>
-        </div>
-
-    </div>
-
-    <div class="hud">
-
-        <div class="hud-cell">
-            <small>TIME LEFT</small>
-            <strong id="time">30</strong>
-        </div>
-
-        <div class="hud-cell accent">
-            <small>COMPLETED</small>
-            <strong id="score">0</strong>
-        </div>
-
-        <div class="hud-cell">
-            <small>PATCH WEAR</small>
-            <strong id="wear">5m</strong>
-        </div>
-
-    </div>
-
-    <div class="meter"><i id="timeBar"></i></div>
-
-    <div class="route" id="route"></div>
-
-    <div class="callout" id="instructions"></div>
-
-    <div id="workerStatus"></div>
-
-    <div id="stations"></div>
-
-    <button class="ghost" id="quit">
-        Abandon journey
-    </button>
-
-</section>
-
-<!-- BETWEEN ROUNDS -->
-
-<section id="between" hidden>
-
-    <div class="frame">
-        <canvas id="betweenArt" width="320" height="150"></canvas>
-    </div>
-
-    <div class="panel center">
-
-        <span class="result-seal">SHIFT COMPLETE!</span>
-
-        <div class="huge" id="firstScore">0</div>
-
-        <p id="firstDescription"></p>
-
-        <div class="panel-title">
-            Your next challenge awaits...
-        </div>
-
-        <h2 id="nextTitle"></h2>
-
-        <p class="description">
-            Same village. Same resources.
-            A different patch.
-        </p>
-
-        <button class="primary" id="second">
-            CONTINUE JOURNEY ▶
-        </button>
-
-    </div>
-
-</section>
-
-<!-- RESULTS -->
-
-<section id="results" hidden>
-
-    <div class="frame">
-        <canvas id="resultArt" width="320" height="150"></canvas>
-        <div class="scene-label">Journey complete!</div>
-    </div>
-
-    <div class="title-area">
-        <div class="eyebrow">YOUR CAMPAIGN LOG</div>
-        <h2>YOUR IMPACT<span class="orange">.</span></h2>
-    </div>
-
-    <div class="metrics">
-
-        <div>
-            <small>FIVE-MINUTE PATCH</small>
-            <strong id="res5">0</strong>
-        </div>
-
-        <div class="accent">
-            <small>ONE-MINUTE TARGET</small>
-            <strong id="res1">0</strong>
-        </div>
-
-    </div>
-
-    <div class="panel">
-
-        <div class="panel-title" id="personal"></div>
-
-        <div id="personalBars"></div>
-
-        <p id="saveStatus" class="small" role="status"></p>
-
-        <button class="secondary" id="retry" hidden>
-            Retry sharing results
-        </button>
-
-    </div>
-
-    <div class="panel">
-
-        <div class="panel-title">
-            The science behind your journey
-        </div>
-
-        <div class="eyebrow">
-            FIXED MODEL · NO REACTION DELAYS
-        </div>
-
-        <div id="modelBars"></div>
-
-        <h2 class="orange" id="insight"></h2>
-
-        <p id="why"></p>
-
-        <p class="small" id="otherComparison"></p>
-
-    </div>
-
-    <button class="primary" id="viewStats">
-        VIEW LEADERBOARD ▶
-    </button>
-
-    <button class="secondary" id="other">
-        Explore the other chapter
-    </button>
-
-    <button class="secondary" id="again">
-        Play again
-    </button>
-
-    <button class="ghost" id="backHome">
-        Return to the beginning
-    </button>
-
-</section>
-
-<!-- LEADERBOARD -->
-
-<section id="leaderboard" hidden>
-
-    <div class="frame">
-        <canvas id="leaderArt" width="320" height="115"></canvas>
-        <div class="scene-label">The community journal</div>
-    </div>
-
-    <div class="title-area">
-        <div class="eyebrow">✦ EVERY PLAYER MAKES A DIFFERENCE ✦</div>
-        <h1>HALL OF<span class="orange"> IMPACT.</span></h1>
-        <div class="subtitle">Live campaign statistics</div>
-    </div>
-
-    <p class="center small" id="source" role="status">
-        Loading results...
-    </p>
-
-    <div class="metrics dashboard-metrics">
-
-        <div>
-            <small>PLAYER IDS</small>
-            <strong id="players">0</strong>
-        </div>
-
-        <div>
-            <small>PAIRED RUNS</small>
-            <strong id="runs">0</strong>
-        </div>
-
-        <div>
-            <small>5-MIN COMPLETIONS</small>
-            <strong id="total5">0</strong>
-        </div>
-
-        <div class="accent">
-            <small>1-MIN COMPLETIONS</small>
-            <strong id="total1">0</strong>
-        </div>
-
-    </div>
-
-    <div class="panel">
-
-        <div class="panel-title">Our collective impact</div>
-
-        <div class="huge center" id="gain">—</div>
-
-        <p class="center" id="gainText"></p>
-
-        <div id="overallBars"></div>
-
-        <p class="small">
-            Pooled gameplay comparison.
-            Negative gains are retained.
-        </p>
-
-    </div>
-
-    <div class="dashboard-grid">
-
-        <div class="panel">
-            <div class="panel-title">
-                Chapter I · The village
+<main>
+  <header>
+    <span class="eyebrow">TEAM 7 · LIVE PITCH</span>
+    <span id="connection" class="muted" role="status">Connecting…</span>
+  </header>
+
+  <div class="hero stack">
+    <h1>Four Minutes.</h1>
+    <h2>What’s something you could actually finish in four minutes?</h2>
+    <p class="muted">The rarest believable answer wins.</p>
+  </div>
+
+  <section id="host" class="grid" hidden>
+    <div class="stack">
+      <div id="controls" class="card stack">
+        <div id="lobby" class="stack">
+          <button id="create" type="button">Create live room</button>
+          <label for="duration">Answer window in seconds</label>
+          <input id="duration" type="number" min="10" max="120" value="25">
+          <div id="share" class="stack" hidden>
+            <label for="joinLink">Audience link</label>
+            <input id="joinLink" readonly>
+            <div class="actions">
+              <button id="copy" class="secondary" type="button">Copy link</button>
+              <button id="open" type="button">Open answers</button>
             </div>
-            <div id="doorStats"></div>
+          </div>
+          <button id="offline" class="secondary" type="button">Run without phones</button>
         </div>
 
-        <div class="panel">
-            <div class="panel-title">
-                Chapter II · The clinic
-            </div>
-            <div id="clinicStats"></div>
+        <div id="liveControls" class="stack" hidden>
+          <p><strong id="count">0</strong> responses</p>
+          <p id="hostClock" class="clock"></p>
+          <button id="lock" type="button">Close answers</button>
         </div>
 
+        <div id="review" class="stack" hidden>
+          <p class="eyebrow">HOST REVIEW</p>
+          <p class="muted">Turn away the projector if reviewing a classroom submission. Edit answers to merge synonyms, or uncheck entries to exclude them.</p>
+          <div id="reviewRows" class="rows"></div>
+          <button id="prepare" type="button">Queue the reveal</button>
+        </div>
+
+        <div id="revealControls" class="actions" hidden>
+          <button id="next" type="button">Reveal next</button>
+          <button id="finish" class="secondary" type="button">Show pitch takeaway</button>
+        </div>
+      </div>
     </div>
 
-    <div class="panel">
-
-        <div class="panel-title">
-            Top community vaccinators
+    <div class="card stack">
+      <div class="scene" aria-label="Illustration of a patch moving through rarity levels">
+        <div class="layer top"></div>
+        <div class="layer middle"></div>
+        <div class="layer bottom"></div>
+        <div class="texture"></div>
+        <div id="pulse" class="pulse"></div>
+        <div id="patch" class="patch" aria-hidden="true">
+          <i class="tip"></i><i class="tip"></i><i class="tip"></i>
+          <i class="tip"></i><i class="tip"></i>
         </div>
-
-        <div class="tabs">
-            <button class="active" id="rankDoor">Village</button>
-            <button id="rankClinic">Clinic</button>
-        </div>
-
-        <div class="table-wrap">
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>ADVENTURER</th>
-                        <th>5 MIN</th>
-                        <th>1 MIN</th>
-                        <th>GAIN</th>
-                    </tr>
-                </thead>
-                <tbody id="ranking"></tbody>
-            </table>
-
-        </div>
-
-        <p class="small">
-            Best run per player and setting, ranked by
-            one-minute completions, then improvement.
-            All paired runs contribute to pooled results.
-        </p>
-
+        <p class="caption">Illustrated rarity meter · depth is symbolic</p>
+      </div>
+      <p id="rarity" class="eyebrow" aria-live="polite">Waiting for answers</p>
+      <h2 id="answer" class="answer">The rarer the answer, the deeper the reveal.</h2>
+      <div id="revealed" class="rows" aria-label="Revealed answers"></div>
     </div>
+  </section>
 
-    <details>
-        <summary>Interpreting the results</summary>
+  <section id="player" class="card stack" hidden>
+    <p id="playerStatus" class="muted" role="status">Waiting for the host…</p>
+    <p id="playerClock" class="clock" aria-hidden="true"></p>
+    <form id="form" class="stack" hidden>
+      <label for="response">Your answer</label>
+      <input id="response" maxlength="64" required autocomplete="off"
+             placeholder="Something you could finish in four minutes">
+      <button id="send" type="submit">Lock in answer</button>
+    </form>
+    <p id="playerReveal" class="answer" aria-live="polite"></p>
+  </section>
 
-        <p>
-            Gameplay scores reflect player decisions,
-            reaction delays, and simplified assumptions.
-            They are not clinical evidence.
-        </p>
+  <section id="takeaway" class="card stack result" hidden>
+    <p class="eyebrow">TEAM 7 · PAIRED WORKFLOW MODEL</p>
+    <h2>35.9 → 51.8</h2>
+    <p>Mean modeled completed applications per 8-hour door-to-door shift.</p>
+    <p class="muted">Four fewer minutes of patch wear per stop. Same worker and modeled route conditions.</p>
+  </section>
 
-        <p>
-            Randomized round order reduces but does not
-            eliminate practice bias. Anonymous IDs identify
-            browser accounts, not verified individuals.
-        </p>
-
-        <p>
-            Client-submitted scores are appropriate for an
-            educational classroom activity, not a secure
-            competitive tournament.
-        </p>
-    </details>
-
-    <button class="primary" id="playFromStats">
-        BEGIN YOUR ADVENTURE ▶
-    </button>
-
-</section>
-
-<footer>
-
-    <strong>✦ PATCH QUEST ✦</strong>
-
-    <p>
-        TEAM 07 · UNIVERSITY OF VIRGINIA
-    </p>
-
-    <p>
-        Educational simulation for a biomedical engineering
-        venture capital pitch.
-    </p>
-
-    <p>
-        Five minutes is a clinically studied MR patch
-        wear-time benchmark. One minute is a proposed,
-        unvalidated development target.
-    </p>
-
-    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11435686/"
-       target="_blank" rel="noopener noreferrer">
-        Supporting implementation research ↗
-    </a>
-
-</footer>
-
+  <p id="error" class="muted" role="alert"></p>
 </main>
 
 <script type="module">
-
-// ==================================================
-// FIREBASE — YOUR CONFIGURATION
-// ==================================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, push, set, get, onValue, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCJUNjV7VYHWe3UflfWga8QcWoxi2dcYQA",
-    authDomain: "optimized-mnrp.firebaseapp.com",
-    databaseURL: "https://optimized-mnrp-default-rtdb.firebaseio.com/",
-    projectId: "optimized-mnrp",
-    storageBucket: "optimized-mnrp.firebasestorage.app",
-    messagingSenderId: "838875076442",
-    appId: "1:838875076442:web:9615aef45c2831d5f0c563"
+  apiKey: "AIzaSyCJUNjV7VYHWe3UflfWga8QcWoxi2dcYQA",
+  authDomain: "optimized-mnrp.firebaseapp.com",
+  databaseURL: "https://optimized-mnrp-default-rtdb.firebaseio.com",
+  projectId: "optimized-mnrp",
+  appId: "1:838875076442:web:9615aef45c2831d5f0c563"
 };
-
-const campaignId = "vc-pitch-2026";
-const databasePath = `campaigns/${campaignId}/runs`;
 
 const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const isHost = params.get("host") === "1";
+const joinId = params.get("room");
+const validRoom = id => typeof id === "string" && /^[-\w]{20}$/.test(id);
 
-const DURATION = 30;
-const SPEED = 1000;
+let uid, db, roomId, votesRef, stateRef;
+let currentState = null;
+let offset = 0;
+let busy = false;
+let submitted = false;
+let offline = false;
+let reviewed = [];
+let groups = [];
+let revealIndex = 0;
+let hostPhase = "lobby";
 
-const REDUCED_MOTION =
-    matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("host").hidden = !isHost;
+$("player").hidden = isHost;
+$("create").disabled = true;
 
-let mode = "door";
-let screen = "home";
-let game = null;
-let scores = {};
-let order = [5,1];
-let round = 0;
-let startTime = 0;
-let timer = null;
-let alias = "";
-let lastRun = null;
-let leaderboardData = [];
-let rankMode = "door";
-let soundEnabled = false;
-let audioContext = null;
-let particles = [];
-let previousScore = 0;
-let publishToken = 0;
+function fail(message, error) {
+  $("error").textContent = message;
+  if (error) console.error(error);
+}
+function now() { return Date.now() + offset; }
 
-const pages = [
-    "home",
-    "game",
-    "between",
-    "results",
-    "leaderboard"
-];
-
-
-// ==================================================
-// RETRO SOUND EFFECTS
-// ==================================================
-
-$("sound").onclick = () => {
-
-    soundEnabled = !soundEnabled;
-
-    $("sound").textContent =
-        soundEnabled ? "♪" : "♪×";
-
-    if(soundEnabled) tone("click");
-};
-
-function tone(type = "click") {
-
-    if(!soundEnabled) return;
-
-    try {
-
-        const AC =
-            window.AudioContext ||
-            window.webkitAudioContext;
-
-        audioContext ||= new AC();
-
-        if(audioContext.state === "suspended"){
-            audioContext.resume();
-        }
-
-        const notes = {
-
-            click:[440],
-
-            apply:[392,523],
-
-            ready:[523,659],
-
-            complete:[523,659,784],
-
-            finish:[392,523,659,784,1046]
-        }[type] || [440];
-
-        notes.forEach((frequency,index)=>{
-
-            const osc = audioContext.createOscillator();
-
-            const gain = audioContext.createGain();
-
-            const time =
-                audioContext.currentTime + index * .075;
-
-            osc.type = "square";
-
-            osc.frequency.value = frequency;
-
-            gain.gain.setValueAtTime(.025,time);
-
-            gain.gain.exponentialRampToValueAtTime(
-                .001,time+.14
-            );
-
-            osc.connect(gain);
-
-            gain.connect(audioContext.destination);
-
-            osc.start(time);
-
-            osc.stop(time+.16);
-        });
-
-    }catch(error){
-        console.warn(error);
-    }
+async function exclusive(action) {
+  if (busy) return;
+  busy = true;
+  $("error").textContent = "";
+  try {
+    await action();
+  } catch (error) {
+    fail("Firebase could not complete that action. Check the connection and database rules, then retry.", error);
+  } finally {
+    busy = false;
+  }
 }
 
-
-// ==================================================
-// ORIGINAL PIXEL ART ENGINE
-// ==================================================
-
-function drawScene(canvas,setting="door",g=null,time=0){
-
-    if(!canvas) return;
-
-    const c = canvas.getContext("2d");
-
-    const W = 320;
-    const H = 180;
-
-    c.setTransform(
-        canvas.width/W,0,
-        0,canvas.height/H,
-        0,0
-    );
-
-    c.imageSmoothingEnabled = false;
-
-    time = REDUCED_MOTION ? 0 : time;
-
-    function R(x,y,w,h,color){
-
-        c.fillStyle = color;
-
-        c.fillRect(
-            Math.round(x),
-            Math.round(y),
-            Math.ceil(w),
-            Math.ceil(h)
-        );
-    }
-
-    function noise(n){
-
-        const x = Math.sin(n*127.1+311.7)*43758.5453;
-
-        return x-Math.floor(x);
-    }
-
-    function text(value,x,y,color="#34483d",size=8){
-
-        c.fillStyle=color;
-
-        c.font=`bold ${size}px monospace`;
-
-        c.fillText(value,Math.round(x),Math.round(y));
-    }
-
-    function shadow(x,y,w){
-
-        R(x+2,y,w-4,2,"#65764d");
-
-        R(x,y+2,w,3,"#65764d");
-
-        R(x+3,y+5,w-6,1,"#65764d");
-    }
-
-    function cloud(x,y,scale=1){
-
-        const blocks=[
-            [0,8,42,7],
-            [5,4,30,11],
-            [13,0,19,14],
-            [31,6,18,9]
-        ];
-
-        blocks.forEach(([a,b,w,h])=>
-            R(x+a*scale,y+b*scale,w*scale,h*scale,"#d2d9bc")
-        );
-
-        R(x,y+5*scale,42*scale,7*scale,"#f3e9cd");
-
-        R(x+8*scale,y,26*scale,10*scale,"#f3e9cd");
-
-        R(x+16*scale,y-4*scale,12*scale,8*scale,"#f3e9cd");
-
-        R(x+6*scale,y+10*scale,31*scale,2*scale,"#e9dfc3");
-    }
-
-    function mountain(x,base,width,height,color){
-
-        for(let j=0;j<height;j+=3){
-
-            let fraction=j/height;
-
-            let half=width/2*fraction;
-
-            R(x-half,base-height+j,half*2+3,4,color);
-        }
-    }
-
-    function grass(x,y,bright=false){
-
-        const col=bright?"#a9bb76":"#5f8658";
-
-        R(x,y,1,4,col);
-
-        R(x-2,y+2,2,1,col);
-
-        R(x+1,y+1,2,1,col);
-    }
-
-    function flower(x,y,color){
-
-        R(x,y,1,5,"#557c50");
-
-        R(x-1,y,3,2,color);
-
-        R(x,y-1,1,1,color);
-    }
-
-    function tree(x,y,size=1){
-
-        shadow(x-7*size,y+37*size,32*size);
-
-        R(x+9*size,y+20*size,5*size,19*size,"#695c46");
-
-        R(x+10*size,y+22*size,2*size,13*size,"#97805a");
-
-        const layers=[
-            [7,0,12,5],
-            [3,5,20,6],
-            [0,11,26,11],
-            [4,22,19,6],
-            [8,28,11,3]
-        ];
-
-        layers.forEach(([a,b,w,h])=>
-            R(x+a*size,y+b*size,w*size,h*size,"#365c46")
-        );
-
-        R(x+5*size,y+6*size,15*size,8*size,"#668b55");
-
-        R(x+2*size,y+13*size,18*size,8*size,"#537b50");
-
-        R(x+8*size,y+2*size,7*size,6*size,"#85a263");
-
-        R(x+4*size,y+10*size,6*size,4*size,"#91aa68");
-
-        R(x+16*size,y+18*size,8*size,5*size,"#456d4b");
-
-        for(let i=0;i<9;i++){
-
-            const a=noise(i+x)*20;
-
-            const b=noise(i+77+x)*15;
-
-            R(x+(3+a)*size,y+(7+b)*size,2*size,2*size,"#73935a");
-        }
-    }
-
-    function windowTile(x,y,w=13,h=15){
-
-        R(x-2,y-2,w+4,h+4,"#886b51");
-
-        R(x,y,w,h,"#526b68");
-
-        R(x+2,y+2,w-4,h-4,"#f0d89a");
-
-        R(x+w/2-1,y,2,h,"#927457");
-
-        R(x,y+h/2, w,2,"#927457");
-
-        R(x-3,y+h+1,w+6,3,"#9f7f57");
-    }
-
-    function house(x,y,variant=0){
-
-        const wall=[
-            "#d8bb86",
-            "#d7c6a0",
-            "#ccb89b",
-            "#d8ac80"
-        ][variant%4];
-
-        const roof=[
-            "#a9634b",
-            "#78866b",
-            "#ad7a51",
-            "#9f6658"
-        ][variant%4];
-
-        shadow(x-2,y+62,62);
-
-        // Wall and foundation.
-
-        R(x,y+22,54,40,"#957d5c");
-
-        R(x+2,y+24,50,35,wall);
-
-        R(x+3,y+24,5,35,"#ebd3a4");
-
-        R(x+2,y+56,50,4,"#ad936b");
-
-        for(let i=0;i<20;i++){
-
-            R(
-                x+noise(i+variant*100)*48+3,
-                y+27+noise(i+6)*25,
-                2+noise(i+3)*5,
-                1,
-                "#c7ab81"
-            );
-        }
-
-        // Textured stepped roof.
-
-        for(let j=0;j<10;j++){
-
-            let xx=x+22-j*3;
-
-            let ww=10+j*6;
-
-            R(xx,y+j*3,ww,4,"#785744");
-
-            R(xx+1,y+j*3,ww-2,2,roof);
-
-            for(let k=1;k<ww-2;k+=8){
-
-                R(xx+k,y+j*3+1,1,2,"#7c5948");
-            }
-        }
-
-        R(x-5,y+29,65,4,"#6f5745");
-
-        R(x-5,y+27,65,2,roof);
-
-        // Chimney.
-
-        R(x+38,y+4,7,14,"#8e775e");
-
-        R(x+36,y+2,11,4,"#b29670");
-
-        // Window and door.
-
-        windowTile(x+9,y+36,13,13);
-
-        R(x+32,y+39,15,23,"#775c46");
-
-        R(x+34,y+41,11,21,"#a3835d");
-
-        R(x+35,y+42,2,17,"#b79a70");
-
-        R(x+42,y+51,2,2,"#e1c97c");
-
-        R(x+30,y+62,19,3,"#b3a182");
-
-        R(x+27,y+65,25,2,"#c5b08b");
-
-        // Flower box.
-
-        R(x+6,y+52,19,5,"#92714e");
-
-        for(let i=0;i<5;i++){
-
-            R(x+7+i*3,y+49,2,4,"#537b50");
-
-            R(x+7+i*3,y+47,3,2,
-                i%2?"#d29c72":"#e8c17d"
-            );
-        }
-    }
-
-    function person(
-        x,y,
-        shirt="#52735a",
-        skin="#d3a47b",
-        medic=false,
-        walking=false,
-        patch=false,
-        phase=0
-    ){
-
-        let step=walking
-            ? Math.floor(time*7+phase)%4
-            : 0;
-
-        let bob=walking && step%2===1 ? -1 : 0;
-
-        y+=bob;
-
-        shadow(x-2,y+32,23);
-
-        // Hair and head outline.
-
-        R(x+3,y,13,3,"#4a4034");
-
-        R(x+1,y+3,17,11,"#4a4034");
-
-        R(x+3,y+4,13,10,skin);
-
-        R(x+3,y+4,4,3,"#66503d");
-
-        R(x+11,y+3,5,3,"#66503d");
-
-        R(x+3,y+7,2,5,"#b47d59");
-
-        R(x+7,y+7,2,2,"#493c35");
-
-        R(x+13,y+7,2,2,"#493c35");
-
-        R(x+10,y+11,3,1,"#976a4c");
-
-        // Torso.
-
-        R(x+3,y+14,14,13,"#344d42");
-
-        R(x+4,y+14,12,11,shirt);
-
-        R(x+4,y+15,3,8,"#ffffff28");
-
-        R(x+14,y+16,2,10,"#00000022");
-
-        // Arms.
-
-        R(x,y+15,4,7,shirt);
-
-        R(x,y+22+(step%2),4,5,skin);
-
-        R(x+17,y+15,4,7,shirt);
-
-        R(x+17,y+22-(step%2),4,5,skin);
-
-        // Walking legs.
-
-        R(x+4,y+26,5,7+(step===1?2:0),"#43574d");
-
-        R(x+12,y+26,5,7+(step===3?2:0),"#43574d");
-
-        R(x+3,y+32+(step===1?2:0),7,2,"#463f34");
-
-        R(x+11,y+32+(step===3?2:0),7,2,"#463f34");
-
-        // Healthcare worker hat and medical bag.
-
-        if(medic){
-
-            R(x+2,y-2,15,6,"#eee7ce");
-
-            R(x,y+2,19,3,"#d3c5a5");
-
-            R(x+8,y-1,3,5,"#ae6353");
-
-            R(x+7,y,5,3,"#ae6353");
-
-            R(x+7,y+17,6,6,"#eee7ce");
-
-            R(x+9,y+18,2,4,"#ae6353");
-
-            R(x+8,y+19,4,2,"#ae6353");
-
-            R(x-3,y+24,7,6,"#9e7c56");
-        }
-
-        if(patch){
-
-            R(x+17,y+19,4,4,"#f7e6c1");
-
-            R(x+18,y+20,2,2,"#d6bd8d");
-        }
-    }
-
-    function sign(x,y,label){
-
-        R(x+3,y+6,3,17,"#8a6f4e");
-
-        R(x,y,37,14,"#6c6549");
-
-        R(x+2,y+2,33,10,"#e1cd99");
-
-        text(label,x+5,y+10,"#4f583f",7);
-    }
-
-    function sparkle(x,y,color="#faefc4"){
-
-        R(x-1,y-5,3,11,color);
-
-        R(x-5,y-1,11,3,color);
-
-        R(x-2,y-2,5,5,color);
-    }
-
-    // SKY: layered, restrained colors.
-
-    const sky=[
-        "#a5c5bb",
-        "#b0cdc0",
-        "#bed4c1",
-        "#ccd9c1",
-        "#d9dec1",
-        "#e5dfbf",
-        "#ecdfb9"
-    ];
-
-    sky.forEach((color,i)=>
-        R(0,i*15,W,15,color)
-    );
-
-    // Sun.
-
-    R(257,13,18,35,"#f7e7b0");
-
-    R(249,21,34,18,"#f7e7b0");
-
-    R(253,17,26,26,"#f7e7b0");
-
-    R(259,16,13,8,"#fff0c6");
-
-    // Slowly moving clouds.
-
-    cloud(((time*2.4+5)%420)-70,25,.9);
-
-    cloud(((time*1.7+137)%430)-70,15,.7);
-
-    cloud(((time*1.1+291)%440)-70,45,.8);
-
-    // Parallax mountain ranges.
-
-    [
-        [15,99,135,61],
-        [95,99,147,74],
-        [190,99,155,49],
-        [280,99,165,77]
-    ].forEach(([x,y,w,h])=>
-        mountain(x,y,w,h,"#92aca0")
-    );
-
-    [
-        [-10,111,110,40],
-        [65,111,130,47],
-        [150,111,110,35],
-        [235,111,145,48],
-        [320,111,120,44]
-    ].forEach(([x,y,w,h])=>
-        mountain(x,y,w,h,"#6d9686")
-    );
-
-    // Far trees.
-
-    for(let i=0;i<25;i++){
-
-        const x=i*14;
-
-        const h=8+noise(i+192)*12;
-
-        R(x,105-h,9,h+6,"#59816c");
-
-        R(x+2,102-h,5,5,"#59816c");
-    }
-
-    // Grass.
-
-    R(0,105,W,75,"#8ba56b");
-
-    R(0,105,W,4,"#77955f");
-
-    for(let i=0;i<175;i++){
-
-        const x=noise(i+10)*W;
-
-        const y=109+noise(i+500)*70;
-
-        R(
-            x,y,
-            1+noise(i+70)*3,
-            1+noise(i+900)*2,
-            i%3===0?"#a7b97b":"#77975f"
-        );
-    }
-
-    if(setting==="door"){
-
-        // Village footpath.
-
-        R(0,144,W,26,"#9d8c62");
-
-        R(0,141,W,25,"#cbb281");
-
-        R(0,145,W,16,"#d4bd8c");
-
-        R(0,165,W,3,"#b09c72");
-
-        for(let i=0;i<90;i++){
-
-            R(
-                noise(i+620)*W,
-                144+noise(i+700)*20,
-                2+noise(i)*4,
-                1,
-                i%2?"#bfa679":"#e3cca0"
-            );
-        }
-
-        const offset=g
-            ? ((g.house-1)*9)%30
-            : 0;
-
-        for(let i=0;i<5;i++){
-
-            house(
-                10+i*79-offset,
-                66+(i%2)*8,
-                i
-            );
-        }
-
-        for(let i=0;i<5;i++){
-
-            tree(
-                -15+i*79-offset,
-                99+(i%2)*4,
-                .8
-            );
-        }
-
-        // Little garden fence.
-
-        for(let i=0;i<8;i++){
-
-            R(213+i*6,122,2,12,"#8e7653");
-
-            R(213+i*6,125,7,2,"#bca17a");
-        }
-
-        for(let i=0;i<38;i++){
-
-            const x=noise(i+813)*W;
-
-            const y=171+noise(i+91)*8;
-
-            grass(x,y,i%3===0);
-
-            if(i%5===0){
-                flower(x,y-3,i%2?"#f3dda1":"#d19a79");
-            }
-        }
-
-        sign(8,121,"VILLAGE");
-
-        const state=g?.stations[0]?.state;
-
-        let workerX=130;
-
-        if(g?.action?.type==="travel"){
-
-            const progress=1-(g.busy-g.t)/2;
-
-            workerX=48+Math.max(0,progress)*82;
-        }
-
-        const walking=
-            state==="traveling" || !g;
-
-        person(
-            workerX,
-            129,
-            "#557e63",
-            "#d3a47b",
-            true,
-            walking
-        );
-
-        if(state!=="traveling"){
-
-            person(
-                178,
-                133,
-                ["#c68d66","#aa878d","#7e9893"]
-                    [g?(g.house-1)%3:0],
-                "#bd8d67",
-                false,
-                false,
-                ["wear","ready","removing"].includes(state)
-            );
-        }
-
-        if(state==="ready"){
-
-            sparkle(188,120);
-
-            text("READY!",173,111,"#3d6046",9);
-        }
-
-        if(state==="wear" && g){
-
-            const progress=
-                1-Math.max(0,g.stations[0].due-g.t)/g.wear;
-
-            R(165,119,46,7,"#34483d");
-
-            R(167,121,42*progress,3,"#dfba74");
-        }
-
-        if(g?.action?.type==="apply"){
-
-            sparkle(170,144,"#f3d393");
-        }
-
-        if(g?.action?.type==="remove"){
-
-            text("+ CARE",172,120,"#fff0c8",9);
-        }
-
-    }else{
-
-        // Clinic building.
-
-        shadow(16,155,288);
-
-        R(14,53,292,103,"#7b765d");
-
-        R(19,57,282,95,"#d7c8a4");
-
-        R(21,61,278,8,"#e6d9b9");
-
-        R(25,73,270,71,"#9cb3a4");
-
-        R(25,135,270,13,"#6c8274");
-
-        R(12,50,296,8,"#526f5a");
-
-        R(17,46,286,5,"#77927a");
-
-        // Clinic cross.
-
-        R(132,30,56,19,"#e9dfc0");
-
-        R(155,33,8,13,"#b66c58");
-
-        R(152,36,14,7,"#b66c58");
-
-        // Windows and wall decorations.
-
-        windowTile(39,78,16,17);
-
-        windowTile(264,78,16,17);
-
-        R(108,80,104,3,"#789589");
-
-        R(108,83,104,2,"#c7d2bb");
-
-        // Tiled floor.
-
-        R(25,146,270,18,"#c2b594");
-
-        for(let i=0;i<14;i++){
-
-            R(25+i*20,146,1,18,"#a79e81");
-        }
-
-        R(25,154,270,1,"#a79e81");
-
-        // Patient stations.
-
-        for(let i=0;i<3;i++){
-
-            let x=55+i*96;
-
-            let s=g?.stations[i];
-
-            let state=s?.state||"wear";
-
-            R(x-17,97,53,44,"#728f83");
-
-            R(x-15,99,49,40,"#adc0a9");
-
-            R(x-12,127,44,7,"#e3d8b9");
-
-            R(x-10,134,4,12,"#536b60");
-
-            R(x+26,134,4,12,"#536b60");
-
-            person(
-                x,
-                98,
-                ["#c48b67","#7b9a9c","#a58c98"][i],
-                ["#d1a27c","#916247","#e1b997"][i],
-                false,
-                false,
-                ["wear","ready","removing"].includes(state)
-            );
-
-            // Chair number.
-
-            R(x+19,93,12,11,"#e7d4a7");
-
-            text(i+1,x+23,101,"#526651",8);
-
-            R(x-13,87,46,7,"#34483d");
-
-            let progress=0;
-
-            if(state==="wear"&&g){
-
-                progress=Math.max(
-                    0,
-                    1-(s.due-g.t)/g.wear
-                );
-            }
-
-            if(state==="ready")progress=1;
-
-            if(!g)progress=(i+1)/3;
-
-            R(
-                x-11,89,
-                42*progress,3,
-                state==="ready"?"#a0c580":"#dfba74"
-            );
-
-            if(state==="ready"){
-
-                sparkle(x+12,79);
-
-                text("READY",x-1,77,"#385344",8);
-            }
-
-            if(state==="applying"){
-
-                sparkle(x+19,117,"#fae5ab");
-            }
-        }
-
-        // Worker moves between stations.
-
-        let workerX=150;
-
-        if(g?.action){
-            workerX=42+g.action.i*96;
-        }
-
-        person(
-            workerX,
-            141,
-            "#557e63",
-            "#d3a47b",
-            true,
-            Boolean(g?.action)
-        );
-
-        // Potted plants.
-
-        [27,287].forEach(x=>{
-
-            R(x,142,8,12,"#a77d57");
-
-            R(x-1,140,10,4,"#b68c64");
-
-            R(x+3,129,2,12,"#52754c");
-
-            R(x-2,131,6,4,"#6e945c");
-
-            R(x+4,127,7,5,"#7da064");
-        });
-    }
-
-    // Floating butterflies.
-
-    if(setting==="door"){
-
-        for(let i=0;i<3;i++){
-
-            let x=35+i*104+Math.sin(time+i)*8;
-
-            let y=122+Math.sin(time*2+i)*4;
-
-            R(x-2,y,2,2,"#f5d28c");
-
-            R(x+1,y,2,2,"#f5d28c");
-
-            R(x,y+1,1,2,"#6d694b");
-        }
-    }
-
-    // Completion particles.
-
-    if(g && !REDUCED_MOTION){
-
-        particles.forEach(p=>{
-
-            const age=performance.now()-p.time;
-
-            if(age<850){
-
-                const rise=age/30;
-
-                text(
-                    "+1",
-                    p.x,
-                    p.y-rise,
-                    "#fff1c9",
-                    12
-                );
-
-                sparkle(
-                    p.x+17,
-                    p.y-rise+3,
-                    "#dfba74"
-                );
-            }
-        });
-
-        particles=particles.filter(
-            p=>performance.now()-p.time<850
-        );
-    }
-
-    c.setTransform(1,0,0,1,0,0);
+function showTakeaway() {
+  $("takeaway").hidden = false;
+  $("takeaway").scrollIntoView({ behavior: "auto", block: "nearest" });
 }
 
+function tick() {
+  if (currentState?.phase !== "open") return;
+  const remaining = Math.max(0, Math.ceil((currentState.closesAt - now()) / 1000));
+  $("hostClock").textContent = `${remaining}s`;
+  $("playerClock").textContent = `${remaining}s`;
+  if (!remaining && !isHost) {
+    $("form").hidden = true;
+    if (!submitted) $("playerStatus").textContent = "Time’s up. Watch the projector.";
+  }
+}
+setInterval(tick, 150);
 
-// ==================================================
-// ANIMATION LOOP
-// ==================================================
-
-function animate(now){
-
-    const time=now/1000;
-
-    if(!document.hidden){
-
-        if(screen==="home"){
-
-            drawScene($("hero"),"door",null,time);
-
-        }else if(screen==="game"&&game){
-
-            drawScene($("world"),mode,game,time);
-
-        }else if(screen==="between"){
-
-            drawScene($("betweenArt"),mode,null,time);
-
-        }else if(screen==="results"){
-
-            drawScene($("resultArt"),mode,null,time);
-
-        }else if(screen==="leaderboard"){
-
-            drawScene($("leaderArt"),"clinic",null,time);
-        }
-    }
-
-    requestAnimationFrame(animate);
+function useRoom(id) {
+  roomId = id;
+  votesRef = ref(db, `fourMinuteRooms/${id}/votes`);
+  stateRef = ref(db, `fourMinuteRooms/${id}/state`);
 }
 
-drawScene($("doorArt"),"door");
-drawScene($("clinicArt"),"clinic");
-
-requestAnimationFrame(animate);
-
-
-// ==================================================
-// SIMULATION ENGINE
-// ==================================================
-
-function createGame(setting,wear){
-
-    return {
-        mode:setting,
-        wear,
-        t:0,
-        score:0,
-        house:1,
-        busy:0,
-        action:null,
-
-        stations:Array.from(
-            {length:setting==="door"?1:3},
-            ()=>({
-                state:setting==="door"?"travel":"empty",
-                due:0
-            })
-        )
-    };
-}
-
-function advance(g,time){
-
-    g.t=Math.min(DURATION,Math.max(g.t,time));
-
-    if(g.action&&g.t>=g.busy){
-
-        const a=g.action;
-        const s=g.stations[a.i];
-        const finished=g.busy;
-
-        g.action=null;
-
-        if(a.type==="travel"){
-
-            s.state="empty";
-
-        }else if(a.type==="apply"){
-
-            s.state="wear";
-
-            s.due=finished+g.wear;
-
-        }else{
-
-            g.score++;
-
-            s.state=g.mode==="door"
-                ?"travel"
-                :"empty";
-
-            if(g.mode==="door")g.house++;
-        }
-    }
-
-    for(const s of g.stations){
-
-        if(s.state==="wear"&&g.t>=s.due){
-
-            s.state="ready";
-        }
-    }
-}
-
-function actions(g){
-
-    if(g.action||g.t>=DURATION)return [];
-
-    return g.stations.flatMap((s,i)=>{
-
-        if(s.state==="travel")
-            return [{i,type:"travel"}];
-
-        if(s.state==="empty")
-            return [{i,type:"apply"}];
-
-        if(s.state==="ready")
-            return [{i,type:"remove"}];
-
-        return [];
-    });
-}
-
-function act(g,a){
-
-    if(!actions(g).some(
-        x=>x.i===a.i&&x.type===a.type
-    ))return false;
-
-    g.action=a;
-
-    g.busy=g.t+(a.type==="travel"?2:1);
-
-    g.stations[a.i].state={
-
-        travel:"traveling",
-
-        apply:"applying",
-
-        remove:"removing"
-
-    }[a.type];
-
-    return true;
-}
-
-function benchmark(setting,wear){
-
-    const g=createGame(setting,wear);
-
-    for(let t=0;t<=DURATION;t++){
-
-        advance(g,t);
-
-        const available=actions(g);
-
-        const chosen=
-            available.find(a=>a.type==="remove")||
-            available[0];
-
-        if(chosen)act(g,chosen);
-    }
-
-    return g.score;
-}
-
-function settingName(s){
-
-    return s==="door"
-        ?"The village"
-        :"The clinic";
-}
-
-
-// ==================================================
-// NAVIGATION
-// ==================================================
-
-function show(id){
-
-    screen=id;
-
-    pages.forEach(p=>$(p).hidden=p!==id);
-
-    $("app").classList.toggle(
-        "wide",id==="leaderboard"
-    );
-
-    $("nav").textContent=
-        id==="leaderboard"
-            ?"Play game ↗"
-            :"Rankings ↗";
-
-    $("nav").href=
-        id==="leaderboard"
-            ?"#home"
-            :"#leaderboard";
-
-    window.scrollTo(0,0);
-}
-
-function stop(){
-
-    clearInterval(timer);
-
-    timer=null;
-}
-
-function navigate(){
-
-    stop();
-
-    if(location.hash==="#leaderboard"){
-
-        show("leaderboard");
-
-    }else{
-
-        show("home");
-    }
-}
-
-function go(id){
-
-    if(location.hash==="#"+id){
-
-        navigate();
-
-    }else{
-
-        location.hash=id;
-    }
-}
-
-window.addEventListener("hashchange",navigate);
-
-document.querySelectorAll("header a").forEach(a=>{
-
-    a.addEventListener("click",event=>{
-
-        if(
-            ["game","between"].includes(screen)&&
-            !confirm("Leave this journey?")
-        ){
-
-            event.preventDefault();
-
-            return;
-        }
-
-        if(a.hash===location.hash){
-
-            event.preventDefault();
-
-            navigate();
-        }
-    });
+$("create").onclick = () => exclusive(async () => {
+  if (!uid || roomId || offline) return;
+
+  const room = push(ref(db, "fourMinuteRooms"));
+  await set(ref(db, `${room.path.toString().replace(/^\//, "")}/state`), {
+    host: uid, phase: "lobby", closesAt: 0, revealLabel: ""
+  });
+  useRoom(room.key);
+
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("room", roomId);
+  $("joinLink").value = url.href;
+  $("share").hidden = false;
+  $("create").disabled = true;
+  $("offline").disabled = true;
+
+  onValue(votesRef, snapshot => {
+    $("count").textContent = snapshot.size;
+  }, error => fail("Could not read room responses.", error));
 });
 
-
-// ==================================================
-// GAMEPLAY
-// ==================================================
-
-function selectMode(value){
-
-    mode=value;
-
-    for(const s of ["door","clinic"]){
-
-        $(s).classList.toggle("selected",s===value);
-
-        $(s).setAttribute(
-            "aria-pressed",
-            String(s===value)
-        );
-    }
-
-    tone("click");
-}
-
-function begin(){
-
-    alias=$("nickname").value
-        .replace(/[^A-Za-z0-9 _-]/g,"")
-        .trim()
-        .slice(0,16);
-
-    order=Math.random()<.5?[5,1]:[1,5];
-
-    scores={};
-
-    lastRun=null;
-
-    startRound(0);
-}
-
-function startRound(index){
-
-    stop();
-
-    round=index;
-
-    game=createGame(mode,order[index]);
-
-    previousScore=0;
-
-    particles=[];
-
-    $("roundLabel").textContent=
-        `SHIFT ${index+1} OF 2`;
-
-    $("wearLabel").textContent=
-        game.wear===5
-            ?"5-MIN BENCHMARK"
-            :"1-MIN TARGET";
-
-    $("wearLabel").classList.toggle(
-        "target",game.wear===1
-    );
-
-    $("worldLabel").textContent=
-        mode==="door"
-            ?"CHAPTER I · THE VILLAGE"
-            :"CHAPTER II · THE CLINIC";
-
-    $("wear").textContent=game.wear+"m";
-
-    $("instructions").textContent=
-        mode==="door"
-            ?"Visit each household. Apply, wait, remove, and continue your journey."
-            :"Keep your three patient stations busy. Remove completed patches before applying new ones.";
-
-    show("game");
-
-    buildStations();
-
-    startTime=performance.now();
-
-    timer=setInterval(tick,40);
-
-    renderGame();
-
-    tone("click");
-}
-
-function elapsed(){
-
-    return Math.min(
-        DURATION,
-        (performance.now()-startTime)/SPEED
-    );
-}
-
-function tick(){
-
-    advance(game,elapsed());
-
-    if(game.score>previousScore){
-
-        particles.push({
-            time:performance.now(),
-            x:mode==="door"?185:155,
-            y:mode==="door"?130:90
-        });
-
-        tone("complete");
-
-        previousScore=game.score;
-    }
-
-    renderGame();
-
-    if(game.t>=DURATION){
-
-        stop();
-
-        scores[game.wear]=game.score;
-
-        tone("finish");
-
-        if(round===0){
-
-            $("firstScore").textContent=game.score;
-
-            $("firstDescription").textContent=
-                `${game.score} completed applications with the ${game.wear}-minute patch.`;
-
-            $("nextTitle").textContent=
-                `${order[1]}-MINUTE PATCH`;
-
-            show("between");
-
-        }else{
-
-            finishCampaign();
-        }
-    }
-}
-
-function buildStations(){
-
-    $("stations").replaceChildren();
-
-    game.stations.forEach((s,i)=>{
-
-        const station=document.createElement("div");
-
-        station.className="station";
-
-        station.innerHTML=`
-            <div>
-                <div class="label"></div>
-                <div class="detail"></div>
-            </div>
-
-            <button></button>
-
-            <div class="meter"><i></i></div>
-        `;
-
-        station.querySelector("button").onclick=()=>{
-
-            if(!timer)return;
-
-            advance(game,elapsed());
-
-            const a=actions(game).find(x=>x.i===i);
-
-            if(a){
-
-                act(game,a);
-
-                tone(a.type==="apply"?"apply":"click");
-            }
-
-            renderGame();
-        };
-
-        $("stations").append(station);
-    });
-}
-
-function renderRoute(){
-
-    const target=benchmark(mode,game.wear);
-
-    const count=Math.max(target,1);
-
-    const visible=Math.min(count,14);
-
-    $("route").replaceChildren();
-
-    for(let i=0;i<visible;i++){
-
-        if(i){
-
-            const line=document.createElement("div");
-
-            line.className="route-line";
-
-            $("route").append(line);
-        }
-
-        const dot=document.createElement("div");
-
-        dot.className=
-            "route-dot"+(i<game.score?" done":"");
-
-        $("route").append(dot);
-    }
-}
-
-function renderGame(){
-
-    $("time").textContent=
-        Math.ceil(DURATION-game.t);
-
-    $("score").textContent=game.score;
-
-    $("timeBar").style.width=
-        100*(1-game.t/DURATION)+"%";
-
-    $("workerStatus").textContent=
-        game.action
-            ?`✦ Worker busy · ${Math.max(0,game.busy-game.t).toFixed(1)} min`
-            :"✦ Worker available";
-
-    $("sceneStatus").textContent=
-        mode==="door"
-            ?`Household ${game.house}`
-            :`${game.score} patients completed`;
-
-    const available=actions(game);
-
-    game.stations.forEach((s,i)=>{
-
-        const station=$("stations").children[i];
-
-        const button=station.querySelector("button");
-
-        const action=available.find(a=>a.i===i);
-
-        const wasReady=station.classList.contains("ready");
-
-        station.classList.toggle(
-            "ready",
-            s.state==="ready"
-        );
-
-        if(!wasReady&&s.state==="ready")tone("ready");
-
-        station.querySelector(".label").textContent=
-            mode==="door"
-                ?`Household ${game.house}`
-                :`Patient station ${i+1}`;
-
-        station.querySelector(".detail").textContent={
-
-            travel:"Next household awaits",
-
-            traveling:"Walking to the next home...",
-
-            empty:"Patient ready for vaccination",
-
-            applying:"Applying the patch...",
-
-            wear:`Dissolving · ${Math.max(0,s.due-game.t).toFixed(1)} min left`,
-
-            ready:"Ready to remove!",
-
-            removing:"Removing and documenting..."
-
-        }[s.state];
-
-        button.disabled=!action;
-
-        button.textContent=(
-            action?.type||
-            (
-                s.state==="ready"?"remove":
-                s.state==="empty"?"apply":
-                s.state==="travel"?"travel":"wait"
-            )
-        ).toUpperCase();
-
-        button.setAttribute(
-            "aria-label",
-            button.textContent+" "+
-            (mode==="door"?"household":`station ${i+1}`)
-        );
-
-        let progress=0;
-
-        if(s.state==="wear"){
-
-            progress=Math.max(
-                0,
-                Math.min(
-                    1,1-(s.due-game.t)/game.wear
-                )
-            );
-        }
-
-        if(s.state==="ready")progress=1;
-
-        station.querySelector("i").style.width=
-            progress*100+"%";
-    });
-
-    renderRoute();
-}
-
-
-// ==================================================
-// LOCAL STORAGE
-// ==================================================
-
-const STORAGE_KEY="patchquest:"+campaignId;
-
-function makeId(){
-
-    return globalThis.crypto?.randomUUID?.()||
-        Date.now()+"-"+Math.random().toString(36).slice(2);
-}
-
-let browserId;
-
-try{
-
-    browserId=
-        localStorage.getItem(STORAGE_KEY+":player")||
-        makeId();
-
-    localStorage.setItem(
-        STORAGE_KEY+":player",
-        browserId
-    );
-
-}catch{
-
-    browserId=makeId();
-}
-
-function localRuns(){
-
-    try{
-
-        const runs=JSON.parse(
-            localStorage.getItem(STORAGE_KEY)||"[]"
-        );
-
-        return Array.isArray(runs)?runs:[];
-
-    }catch{
-
-        return [];
-    }
-}
-
-function saveLocal(data){
-
-    try{
-
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(data)
-        );
-
-        return true;
-
-    }catch{
-
-        return false;
-    }
-}
-
-
-// ==================================================
-// FIREBASE CONNECTION
-// ==================================================
-
-let backendPromise;
-let userPromise;
-
-let liveConnected=false;
-let liveDataAvailable=false;
-
-async function backend(){
-
-    if(!backendPromise){
-
-        backendPromise=(async()=>{
-
-            const base=
-                "https://www.gstatic.com/firebasejs/10.12.2/";
-
-            const [a,d,auth]=await Promise.all([
-
-                import(base+"firebase-app.js"),
-
-                import(base+"firebase-database.js"),
-
-                import(base+"firebase-auth.js")
-            ]);
-
-            const app=a.getApps().length
-                ?a.getApp()
-                :a.initializeApp(firebaseConfig);
-
-            return {
-                d,
-                auth,
-                db:d.getDatabase(app),
-                userAuth:auth.getAuth(app)
-            };
-
-        })().catch(error=>{
-
-            backendPromise=null;
-
-            throw error;
-        });
-    }
-
-    return backendPromise;
-}
-
-async function getUser(b){
-
-    if(!userPromise){
-
-        userPromise=(async()=>{
-
-            await b.userAuth.authStateReady();
-
-            return b.userAuth.currentUser||
-                (
-                    await b.auth.signInAnonymously(b.userAuth)
-                ).user;
-
-        })().catch(error=>{
-
-            userPromise=null;
-
-            throw error;
-        });
-    }
-
-    return userPromise;
-}
-
-async function connect(){
-
-    renderLeaderboard(localRuns(),"local");
-
-    try{
-
-        const b=await backend();
-
-        b.d.onValue(
-
-            b.d.ref(b.db,".info/connected"),
-
-            snapshot=>{
-
-                liveConnected=Boolean(snapshot.val());
-
-                $("connection").textContent=
-                    liveConnected
-                        ?"● Live connected"
-                        :"○ Offline";
-
-                if(liveDataAvailable){
-
-                    $("source").textContent=
-                        liveConnected
-                            ?"Live audience results · Automatically updated"
-                            :"Disconnected · Last received results";
-                }
-            }
-        );
-
-        b.d.onValue(
-
-            b.d.ref(b.db,databasePath),
-
-            snapshot=>{
-
-                const runs=[];
-
-                snapshot.forEach(u=>{
-
-                    u.forEach(r=>{
-
-                        const v=r.val();
-
-                        if(
-                            v&&
-                            ["door","clinic"].includes(v.mode)&&
-                            Number.isInteger(v.score5)&&
-                            Number.isInteger(v.score1)&&
-                            v.score5>=0&&v.score1>=0&&
-                            typeof v.alias==="string"
-                        ){
-
-                            runs.push({
-                                ...v,
-                                playerId:u.key,
-                                runId:r.key
-                            });
-                        }
-                    });
-                });
-
-                liveDataAvailable=true;
-
-                renderLeaderboard(runs,"live");
-            },
-
-            error=>{
-
-                console.warn(error);
-
-                liveDataAvailable=false;
-
-                $("connection").textContent=
-                    "Database read error";
-
-                renderLeaderboard(localRuns(),"local");
-            }
-        );
-
-        await getUser(b);
-
-    }catch(error){
-
-        console.warn(error);
-
-        $("connection").textContent="Live unavailable";
-
-        if(!liveDataAvailable){
-
-            renderLeaderboard(localRuns(),"local");
-        }
-    }
-}
-
-async function saveRun(run){
-
-    let all=localRuns();
-
-    if(!all.some(r=>r.runId===run.runId)){
-
-        all.push(run);
-
-        saveLocal(all);
-    }
-
-    if(!liveDataAvailable){
-
-        renderLeaderboard(all,"local");
-    }
-
-    try{
-
-        const b=await backend();
-
-        const user=await getUser(b);
-
-        const ref=b.d.ref(
-            b.db,
-            `${databasePath}/${user.uid}/${run.runId}`
-        );
-
-        const payload={
-
-            alias:run.alias,
-
-            mode:run.mode,
-
-            score5:run.score5,
-
-            score1:run.score1,
-
-            firstWear:run.firstWear,
-
-            createdAt:b.d.serverTimestamp()
-        };
-
-        try{
-
-            await b.d.set(ref,payload);
-
-        }catch(error){
-
-            const existing=await b.d.get(ref);
-
-            if(!existing.exists())throw error;
-        }
-
-        all=localRuns();
-
-        const saved=all.find(
-            r=>r.runId===run.runId
-        );
-
-        if(saved){
-
-            saved.shared=true;
-
-            saveLocal(all);
-        }
-
-        return true;
-
-    }catch(error){
-
-        console.warn("Score submission:",error);
-
-        return false;
-    }
-}
-
-async function publish(run){
-
-    const token=++publishToken;
-
-    $("saveStatus").textContent="Sharing your journey...";
-
-    $("retry").hidden=true;
-
-    const upload=saveRun(run);
-
-    const success=await Promise.race([
-
-        upload,
-
-        new Promise(resolve=>
-            setTimeout(()=>resolve(false),10000)
-        )
-    ]);
-
-    if(lastRun!==run||token!==publishToken)return;
-
-    $("saveStatus").textContent=
-        success
-            ?"✓ Your journey has been added to the live leaderboard."
-            :"Live upload not confirmed. Retry when connected.";
-
-    $("retry").hidden=success;
-
-    if(!success){
-
-        upload.then(ok=>{
-
-            if(
-                ok&&
-                lastRun===run&&
-                token===publishToken
-            ){
-
-                $("saveStatus").textContent=
-                    "✓ Shared with the live leaderboard.";
-
-                $("retry").hidden=true;
-            }
-        });
-    }
-}
-
-
-// ==================================================
-// RESULTS
-// ==================================================
-
-function signed(n){
-
-    return(n>0?"+":"")+n;
-}
-
-function bars(element,a,b,labels=[
-    "Five-minute benchmark",
-    "One-minute target"
-]){
-
-    element.replaceChildren();
-
-    [a,b].forEach((v,i)=>{
-
-        const row=document.createElement("div");
-
-        row.className="bar-row";
-
-        const label=document.createElement("div");
-
-        label.className="bar-label";
-
-        const name=document.createElement("span");
-
-        name.textContent=labels[i];
-
-        const number=document.createElement("strong");
-
-        number.textContent=
-            Number.isInteger(v)?v:v.toFixed(1);
-
-        label.append(name,number);
-
-        const track=document.createElement("div");
-
-        track.className="bar-track";
-
-        const fill=document.createElement("i");
-
-        if(i)fill.className="new";
-
-        fill.style.width=
-            100*v/Math.max(a,b,1)+"%";
-
-        track.append(fill);
-
-        row.append(label,track);
-
-        element.append(row);
-    });
-}
-
-function finishCampaign(){
-
-    $("res5").textContent=scores[5];
-
-    $("res1").textContent=scores[1];
-
-    const difference=scores[1]-scores[5];
-
-    $("personal").textContent=
-        `${signed(difference)} completed applications`;
-
-    bars($("personalBars"),scores[5],scores[1]);
-
-    const a=benchmark(mode,5);
-
-    const b=benchmark(mode,1);
-
-    bars($("modelBars"),a,b);
-
-    $("insight").textContent=
-        `${(b/a).toFixed(2)}× modeled completions`;
-
-    $("why").textContent=
-        mode==="door"
-            ?"A shorter patch wear time could allow a community vaccinator to move to the next household sooner."
-            :"Clinic patients can wear patches in parallel. Faster dissolution may improve turnover, although staff time and patient stations remain limiting factors.";
-
-    const other=mode==="door"?"clinic":"door";
-
-    $("otherComparison").textContent=
-        `${settingName(other)}: ${benchmark(other,5)} versus ${benchmark(other,1)} completed applications under the fixed scheduling model. These are illustrative simulation results.`;
-
-    lastRun={
-
-        runId:makeId(),
-
-        playerId:browserId,
-
-        alias:alias||
-            "Medic-"+browserId.slice(0,4).toUpperCase(),
-
-        mode,
-
-        score5:scores[5],
-
-        score1:scores[1],
-
-        firstWear:order[0],
-
-        createdAt:Date.now(),
-
-        shared:false
-    };
-
-    show("results");
-
-    publish(lastRun);
-}
-
-
-// ==================================================
-// LIVE STATISTICS
-// ==================================================
-
-function totals(runs){
-
-    return runs.reduce(
-        (s,r)=>({
-            a:s.a+r.score5,
-            b:s.b+r.score1
-        }),
-        {a:0,b:0}
-    );
-}
-
-function renderLeaderboard(data,source){
-
-    leaderboardData=data;
-
-    $("source").textContent=
-        source==="live"
-            ?(liveConnected
-                ?"Live audience results · Automatically updated"
-                :"Shared results · Connection pending")
-            :"Local preview · Results from this browser only";
-
-    const sum=totals(data);
-
-    $("players").textContent=
-        new Set(data.map(r=>r.playerId)).size;
-
-    $("runs").textContent=data.length;
-
-    $("total5").textContent=sum.a.toLocaleString();
-
-    $("total1").textContent=sum.b.toLocaleString();
-
-    $("gain").textContent=
-        sum.a>0
-            ?signed(Number(
-                ((sum.b/sum.a-1)*100).toFixed(1)
-            ))+"%"
-            :data.length?"N/A":"—";
-
-    $("gainText").textContent=
-        data.length
-            ?`${signed(sum.b-sum.a)} completed applications across ${data.length} paired journeys.`+
-            (sum.a===0?" Relative gain undefined.":"")
-            :"Your community's journey is just beginning.";
-
-    bars($("overallBars"),sum.a,sum.b);
-
-    renderModeStats("doorStats","door");
-
-    renderModeStats("clinicStats","clinic");
-
-    renderRanking();
-}
-
-function renderModeStats(id,setting){
-
-    const element=$(id);
-
-    const data=leaderboardData.filter(
-        r=>r.mode===setting
-    );
-
-    const sum=totals(data);
-
-    element.replaceChildren();
-
-    const count=document.createElement("p");
-
-    count.className="eyebrow";
-
-    count.textContent=`${data.length} journeys completed`;
-
-    element.append(count);
-
-    const graph=document.createElement("div");
-
-    bars(
-        graph,
-        data.length?sum.a/data.length:0,
-        data.length?sum.b/data.length:0,
-        ["Average · 5 min","Average · 1 min"]
-    );
-
-    element.append(graph);
-
-    const gain=document.createElement("h3");
-
-    gain.className="orange";
-
-    gain.textContent=
-        data.length
-            ?`${signed(Number(
-                ((sum.b-sum.a)/data.length).toFixed(1)
-            ))} AVG GAIN`
-            :"AWAITING ADVENTURERS";
-
-    element.append(gain);
-
-    const reference=document.createElement("p");
-
-    reference.className="small";
-
-    reference.textContent=
-        `Fixed simulation: ${benchmark(setting,5)} versus ${benchmark(setting,1)} completions.`;
-
-    element.append(reference);
-}
-
-function renderRanking(){
-
-    const sorted=leaderboardData
-        .filter(r=>r.mode===rankMode)
-        .sort((a,b)=>
-
-            b.score1-a.score1||
-
-            (b.score1-b.score5)-
-            (a.score1-a.score5)||
-
-            a.createdAt-b.createdAt
-        );
-
-    const best=new Map();
-
-    sorted.forEach(run=>{
-
-        if(!best.has(run.playerId)){
-
-            best.set(run.playerId,run);
-        }
-    });
-
-    $("ranking").replaceChildren();
-
-    if(!best.size){
-
-        const row=document.createElement("tr");
-
-        const cell=document.createElement("td");
-
-        cell.colSpan=5;
-
-        cell.textContent="No journeys completed yet.";
-
-        row.append(cell);
-
-        $("ranking").append(row);
-
-        return;
-    }
-
-    [...best.values()].forEach((r,i)=>{
-
-        const row=document.createElement("tr");
-
-        const values=[
-
-            i===0?"✦ 1":i+1,
-
-            r.alias,
-
-            r.score5,
-
-            r.score1,
-
-            signed(r.score1-r.score5)
-        ];
-
-        values.forEach((value,column)=>{
-
-            const cell=document.createElement("td");
-
-            cell.textContent=value;
-
-            if(column===4&&r.score1>r.score5){
-
-                cell.className="green";
-            }
-
-            row.append(cell);
-        });
-
-        $("ranking").append(row);
-    });
-}
-
-
-// ==================================================
-// BUTTON EVENTS
-// ==================================================
-
-$("door").onclick=()=>selectMode("door");
-
-$("clinic").onclick=()=>selectMode("clinic");
-
-$("start").onclick=begin;
-
-$("second").onclick=()=>startRound(1);
-
-$("again").onclick=begin;
-
-$("other").onclick=()=>{
-
-    selectMode(mode==="door"?"clinic":"door");
-
-    begin();
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("joinLink").value);
+    $("copy").textContent = "Copied";
+  } catch {
+    $("joinLink").select();
+    fail("Select and copy the audience link.");
+  }
 };
 
-$("quit").onclick=()=>{
+$("open").onclick = () => exclusive(async () => {
+  if (hostPhase !== "lobby" || !stateRef) return;
+  const duration = Number($("duration").value);
+  if (!Number.isInteger(duration) || duration < 10 || duration > 120) {
+    fail("Choose an answer window between 10 and 120 seconds.");
+    return;
+  }
+  const closesAt = Math.floor(now() + duration * 1000);
+  await update(stateRef, { phase: "open", closesAt });
+  hostPhase = "open";
+  currentState = { phase: "open", closesAt };
+  $("lobby").hidden = true;
+  $("liveControls").hidden = false;
+  tick();
+});
 
-    if(confirm("Abandon this journey?")){
+$("lock").onclick = () => exclusive(async () => {
+  if (!["open", "locked"].includes(hostPhase)) return;
+  // The host can retry reading responses if the close write succeeded first.
+  if (hostPhase === "open") {
+    await update(stateRef, { phase: "locked" });
+    hostPhase = "locked";
+    currentState.phase = "locked";
+  }
+  const snapshot = await get(votesRef);
+  const text = [];
+  snapshot.forEach(child => text.push(child.val().text));
+  openReview(text);
+});
 
-        stop();
+$("offline").onclick = () => {
+  if (busy || roomId) return;
+  offline = true;
+  openReview([]);
+  const field = document.createElement("textarea");
+  field.id = "manualAnswers";
+  field.rows = 5;
+  field.placeholder = "Type answers called out by the room, one per line.";
+  field.setAttribute("aria-label", "Offline responses");
+  $("reviewRows").append(field);
+};
 
-        go("home");
+function openReview(answers) {
+  $("lobby").hidden = true;
+  $("liveControls").hidden = true;
+  $("review").hidden = false;
+  $("reviewRows").replaceChildren();
+  reviewed = answers.map(answer => {
+    const row = document.createElement("div");
+    row.className = "row";
+
+    const keep = document.createElement("input");
+    keep.type = "checkbox";
+    keep.checked = true;
+    keep.style.width = "20px";
+    keep.setAttribute("aria-label", "Include this answer");
+
+    const field = document.createElement("input");
+    field.value = answer;
+    field.maxLength = 64;
+    field.setAttribute("aria-label", "Edit or standardize this answer");
+
+    row.append(keep, field);
+    $("reviewRows").append(row);
+    return { keep, field };
+  });
+}
+
+function answerKey(value) {
+  return value.normalize("NFKC").toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ").trim();
+}
+
+$("prepare").onclick = () => {
+  const answers = offline
+    ? ($("manualAnswers")?.value ?? "").split(/\n/)
+    : reviewed.filter(row => row.keep.checked).map(row => row.field.value);
+  const byAnswer = new Map();
+  for (const raw of answers) {
+    const label = raw.trim().slice(0, 64);
+    const key = answerKey(label);
+    if (!key) continue;
+    if (!byAnswer.has(key)) byAnswer.set(key, { label, count: 0 });
+    byAnswer.get(key).count++;
+  }
+
+  groups = [...byAnswer.values()].sort((a, b) =>
+    b.count - a.count || a.label.localeCompare(b.label));
+  revealIndex = 0;
+  $("review").hidden = true;
+  $("revealControls").hidden = false;
+  $("rarity").textContent = "Ready to reveal";
+  $("answer").textContent = groups.length
+    ? `${groups.length} distinct answers`
+    : "No answers to score. You can still show the takeaway.";
+  $("next").disabled = groups.length === 0;
+};
+
+$("next").onclick = () => exclusive(async () => {
+  const group = groups[revealIndex];
+  if (!group) return;
+  const levels = [...new Set(groups.map(item => item.count))];
+  const tier = levels.indexOf(group.count);
+  const fraction = levels.length === 1 ? 1 : tier / (levels.length - 1);
+  const lowestCount = levels[levels.length - 1];
+  const label = group.count === 1 ? "ONE OF A KIND"
+    : group.count === lowestCount ? "RAREST TIER"
+    : tier === 0 ? "COMMON" : "UNCOMMON";
+
+  if (!offline) {
+    await update(stateRef, {
+      phase: "reveal",
+      revealLabel: `${group.label} · ${group.count} ${group.count === 1 ? "person" : "people"}`
+    });
+  }
+
+  $("patch").style.setProperty("--depth", `${25 + 150 * fraction}px`);
+  $("rarity").textContent = label;
+  $("answer").textContent = group.label;
+
+  const row = document.createElement("div");
+  row.className = "row";
+  const name = document.createElement("span");
+  name.textContent = group.label;
+  const count = document.createElement("strong");
+  count.textContent = String(group.count);
+  row.append(name, count);
+  $("revealed").append(row);
+  row.scrollIntoView({ block: "nearest" });
+
+  const pulse = $("pulse");
+  pulse.classList.remove("play");
+  if (group.count === lowestCount) {
+    void pulse.offsetWidth;
+    pulse.classList.add("play");
+  }
+  revealIndex++;
+  $("next").disabled = revealIndex >= groups.length;
+});
+
+$("finish").onclick = () => exclusive(async () => {
+  if (!offline) await update(stateRef, { phase: "finished" });
+  $("next").disabled = true;
+  $("finish").disabled = true;
+  showTakeaway();
+});
+
+function renderPlayer(state) {
+  currentState = state;
+  $("form").hidden = true;
+  $("playerClock").textContent = "";
+  if (!state) {
+    $("playerStatus").textContent = "Room not found. Ask for the current link.";
+    return;
+  }
+  if (state.phase === "open") {
+    $("playerStatus").textContent = submitted ? "Answer locked in!" : "Think fast. Enter one short answer.";
+    $("form").hidden = submitted || now() >= state.closesAt;
+    tick();
+  } else if (state.phase === "locked") {
+    $("playerStatus").textContent = "Answers are closed. Watch the projector.";
+  } else if (state.phase === "reveal") {
+    $("playerStatus").textContent = "The reveal";
+    $("playerReveal").textContent = state.revealLabel;
+  } else if (state.phase === "finished") {
+    $("playerStatus").textContent = "Thanks for playing.";
+    showTakeaway();
+  } else {
+    $("playerStatus").textContent = "You’re in. Waiting for the host to open answers.";
+  }
+}
+
+$("form").onsubmit = event => {
+  event.preventDefault();
+  if (busy || submitted) return;
+  const field = $("response");
+  const text = field.value.trim();
+  if (!answerKey(text) || text.length > 64) {
+    fail("Enter a short answer before submitting.");
+    return;
+  }
+
+  exclusive(async () => {
+    if (currentState?.phase !== "open" || now() >= currentState.closesAt) {
+      fail("This round has closed.");
+      return;
     }
+    $("send").disabled = true;
+    try {
+      await set(ref(db, `fourMinuteRooms/${roomId}/votes/${uid}`), {
+        text, submittedAt: serverTimestamp()
+      });
+      submitted = true;
+      renderPlayer(currentState);
+    } finally {
+      $("send").disabled = false;
+    }
+  });
 };
 
-$("retry").onclick=()=>{
+async function boot() {
+  if (!isHost && !validRoom(joinId)) {
+    $("connection").textContent = "Audience mode";
+    $("playerStatus").textContent = "Open the room link shared by your host.";
+    return;
+  }
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  await auth.authStateReady();
+  uid = (auth.currentUser ?? (await signInAnonymously(auth)).user).uid;
+  db = getDatabase(app);
 
-    if(lastRun)publish(lastRun);
-};
+  onValue(ref(db, ".info/serverTimeOffset"), snap => { offset = snap.val() ?? 0; });
+  onValue(ref(db, ".info/connected"), snap => {
+    $("connection").textContent = snap.val() ? "Connected" : "Connecting…";
+  });
 
-$("viewStats").onclick=()=>go("leaderboard");
+  if (isHost) {
+    if (!offline) $("create").disabled = false;
+    return;
+  }
 
-$("backHome").onclick=()=>go("home");
+  useRoom(joinId);
+  submitted = (await get(ref(db, `fourMinuteRooms/${roomId}/votes/${uid}`))).exists();
+  onValue(stateRef, snapshot => renderPlayer(snapshot.val()), error => {
+    fail("Could not join this room. Ask the host to share the link again.", error);
+  });
+}
 
-$("playFromStats").onclick=()=>go("home");
-
-$("rankDoor").onclick=()=>{
-
-    rankMode="door";
-
-    $("rankDoor").classList.add("active");
-
-    $("rankClinic").classList.remove("active");
-
-    renderRanking();
-
-    tone("click");
-};
-
-$("rankClinic").onclick=()=>{
-
-    rankMode="clinic";
-
-    $("rankClinic").classList.add("active");
-
-    $("rankDoor").classList.remove("active");
-
-    renderRanking();
-
-    tone("click");
-};
-
-
-// ==================================================
-// INITIALIZATION
-// ==================================================
-
-navigate();
-
-connect();
-
+boot().catch(error => {
+  $("connection").textContent = "Live mode unavailable";
+  fail(isHost
+    ? "Check Firebase Anonymous sign-in and database rules, or use Run without phones."
+    : "Could not connect. You can still play by calling out an answer in the room.", error);
+});
 </script>
-
 </body>
 </html>
